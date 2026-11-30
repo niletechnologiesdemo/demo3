@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elvins Oil LLC — Energy Trading &amp; US Upstream Acquisitions</title>
+<meta name="description" content="Elvins Oil LLC: Toronto-based trader of crude oil, natural gas and jet fuel since 1989, now acquiring and developing producing US oil and gas assets.">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ELVINS OIL LLC — Design System
+   Heritage: charcoal + gold serif (original site), elevated.
+   ========================================================= */
+:root{
+  --bg:#0c0b09;
+  --bg-2:#12110e;
+  --panel:#18160f;
+  --panel-2:#1f1c15;
+  --line:rgba(232,176,60,.14);
+  --line-2:rgba(255,255,255,.07);
+  --gold:#e8b03c;
+  --gold-2:#fcc20c;
+  --amber:#ffa500;
+  --gold-soft:rgba(232,176,60,.12);
+  --text:#efe9dc;
+  --muted:#a59c89;
+  --dim:#6f6858;
+  --up:#3ecf8e;
+  --down:#ff5c5c;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius:14px;
+  --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--gold);color:#111}
+
+/* grain overlay */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+/* ---------- Ticker tape ---------- */
+.tape{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;background:#070605;border-bottom:1px solid var(--line);overflow:hidden;font-family:var(--mono);font-size:12px;display:flex;align-items:center}
+.tape__label{flex:none;height:100%;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--gold);color:#111;font-weight:700;letter-spacing:.08em;z-index:2}
+.tape__label i{width:7px;height:7px;border-radius:50%;background:#b00;box-shadow:0 0 0 0 rgba(176,0,0,.6);animation:pulse 1.6s infinite}
+.tape__track{display:flex;gap:0;white-space:nowrap;animation:tape 60s linear infinite;will-change:transform}
+.tape:hover .tape__track{animation-play-state:paused}
+.tape__item{display:inline-flex;gap:8px;align-items:center;padding:0 22px;border-right:1px solid var(--line-2)}
+.tape__item b{color:var(--muted);font-weight:500}
+.tape__item span.px{color:var(--text)}
+@keyframes tape{to{transform:translateX(-50%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(176,0,0,0)}100%{box-shadow:0 0 0 0 rgba(176,0,0,0)}}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+
+/* ---------- Header ---------- */
+.hdr{position:fixed;top:34px;left:0;right:0;z-index:50;transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(12,11,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand__mark{width:40px;height:40px}
+.brand__txt{display:flex;flex-direction:column;line-height:1}
+.brand__txt strong{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.14em;color:var(--gold)}
+.brand__txt small{font-size:9.5px;letter-spacing:.32em;color:var(--muted);margin-top:5px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{position:relative;padding:8px 11px;font-size:13.5px;color:var(--muted);transition:color .25s;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a.active::after,.nav a:hover::after{transform:scaleX(1)}
+.nav .btn{margin-left:10px}
+.nav .btn::after{display:none}
+.nav a.btn--gold,.nav a.btn--gold:hover,.nav a.btn--gold.active{color:#14110a}
+.menu-open .hdr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0c0b09!important}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--gold);transition:.3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.menu-open .burger span:nth-child(1){top:20px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){top:20px;transform:rotate(-45deg)}
+@media (max-width:1180px){
+  .burger{display:block}
+  .nav{position:fixed;top:112px;left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;background:rgba(12,11,9,.97);backdrop-filter:blur(16px);padding:24px 16px;gap:4px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s var(--ease)}
+  .menu-open .nav{transform:none;opacity:1;pointer-events:auto}
+  .nav a{font-size:20px;font-family:var(--serif);padding:14px 8px;border-bottom:1px solid var(--line-2)}
+  .nav a::after{display:none}
+  .nav .btn{margin:18px 0 0;justify-content:center;font-family:var(--sans);font-size:15px}
+}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;cursor:pointer;border:1px solid transparent;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .3s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn{background:transparent}
+.btn--gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,#c98a1a);color:#14110a;box-shadow:0 8px 30px -10px rgba(232,176,60,.6)}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(232,176,60,.8)}
+.btn--ghost{border-color:rgba(232,176,60,.4);color:var(--gold)}
+.btn--ghost:hover{background:var(--gold-soft);border-color:var(--gold)}
+.btn--sm{padding:9px 16px;font-size:13px}
+
+/* ---------- Typography ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.h1,.h2,.h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em}
+.h1{font-size:clamp(44px,7.2vw,96px)}
+.h2{font-size:clamp(34px,4.6vw,60px)}
+.h3{font-size:clamp(24px,2.4vw,32px)}
+.h1 em,.h2 em,.h3 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(17px,1.5vw,19.5px);color:var(--muted);max-width:640px;line-height:1.7}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.ornament{display:flex;align-items:center;gap:14px;color:var(--gold);margin:22px 0}
+.ornament::before,.ornament::after{content:"";height:1px;flex:1;max-width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* ---------- Sections ---------- */
+main{padding-top:112px}
+.page{display:none}
+.page.active{display:block;animation:pageIn .7s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec{padding:120px 0;position:relative}
+.sec--tight{padding:80px 0}
+.sec--alt{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head > div{max-width:720px}
+.sec-head .h2{margin-top:18px}
+.sec-head p{margin-top:18px}
+@media (max-width:760px){.sec{padding:80px 0}.sec--tight{padding:56px 0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ---------- Page hero (inner pages) ---------- */
+.phero{position:relative;padding:110px 0 90px;overflow:hidden;border-bottom:1px solid var(--line)}
+.phero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(232,176,60,.16),transparent 60%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(255,165,0,.06),transparent 60%)}
+.phero .wrap{position:relative}
+.phero .h1{font-size:clamp(42px,6vw,80px);margin:20px 0 22px;max-width:900px}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.05em}
+.crumb a:hover{color:var(--gold)}
+.phero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.phero__grid{position:absolute;inset:0;opacity:.35;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%)}
+
+/* ---------- Home hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 112px);min-height:calc(100svh - 112px);display:flex;align-items:center;overflow:hidden;padding:60px 0 180px}
+#flow{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 40%,transparent,var(--bg) 85%);pointer-events:none}
+.hero__in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .85fr;gap:60px;align-items:center;width:100%}
+.hero .h1 .line{display:block;overflow:hidden}
+.hero .h1 .line > span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero .h1 .line:nth-child(2) > span{animation-delay:.12s}
+.hero .h1 .line:nth-child(3) > span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero .lead{margin:28px 0 38px;opacity:0;animation:fade 1s .5s var(--ease) forwards}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s .7s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero__badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--muted);margin-bottom:28px;background:rgba(24,22,15,.6);backdrop-filter:blur(6px)}
+.hero__badge b{background:var(--gold);color:#111;font-size:10.5px;padding:3px 9px;border-radius:999px;letter-spacing:.08em}
+.dunes{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none}
+.dunes svg{width:100%;height:auto}
+@media (max-width:980px){.hero__in{grid-template-columns:1fr}.hero{padding-bottom:140px}}
+
+/* terminal card */
+.term{background:linear-gradient(180deg,rgba(31,28,21,.92),rgba(18,17,14,.92));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(10px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden;font-family:var(--mono);opacity:0;animation:fade 1.1s .6s var(--ease) forwards}
+.term__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11px;color:var(--dim);letter-spacing:.08em}
+.term__bar .dots{display:flex;gap:6px}
+.term__bar .dots i{width:9px;height:9px;border-radius:50%;background:#2c281e}
+.term__bar .dots i:first-child{background:var(--gold)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--up)}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--up);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.term__main{padding:18px 18px 8px}
+.term__sym{display:flex;justify-content:space-between;align-items:baseline}
+.term__sym span{font-size:12px;color:var(--muted)}
+.term__px{font-size:40px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px;color:var(--text);transition:color .4s}
+.term__chg{font-size:13px}
+.term canvas{width:100%;height:110px;margin-top:10px}
+.term__rows{border-top:1px solid var(--line-2)}
+.term__row{display:grid;grid-template-columns:1.2fr 1fr .9fr;padding:10px 18px;font-size:12.5px;border-bottom:1px solid var(--line-2);cursor:pointer;transition:background .2s}
+.term__row:hover,.term__row.sel{background:var(--gold-soft)}
+.term__row span:nth-child(2),.term__row span:nth-child(3){text-align:right}
+.term__row span:first-child{color:var(--muted)}
+.term__foot{padding:10px 18px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between}
+
+/* flash */
+.flash-up{animation:fu .9s}.flash-down{animation:fd .9s}
+@keyframes fu{0%{background:rgba(62,207,142,.25)}100%{background:transparent}}
+@keyframes fd{0%{background:rgba(255,92,92,.25)}100%{background:transparent}}
+
+/* ---------- Stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:38px 26px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat__n{font-family:var(--serif);font-size:clamp(40px,4.4vw,62px);line-height:1;color:var(--gold);font-weight:500}
+.stat__n sup{font-size:.45em;vertical-align:super;margin-left:2px}
+.stat__l{font-size:13px;color:var(--muted);margin-top:12px;max-width:180px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:span 2;border-bottom:0}}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line-2);border-radius:var(--radius);padding:32px;transition:border-color .4s,transform .5s var(--ease),box-shadow .5s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(232,176,60,.10),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.card:hover::before{opacity:1}
+.card .ico{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid var(--line);color:var(--gold);margin-bottom:24px}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.15;margin-bottom:12px}
+.card p{color:var(--muted);font-size:15px}
+.card .num{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em;margin-bottom:18px;display:block}
+.card ul{list-style:none;margin-top:16px}
+.card li{padding:9px 0 9px 22px;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--muted);position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border:1px solid var(--gold);transform:rotate(45deg)}
+.card .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--gold);font-size:14px;font-weight:600}
+.card .more svg{width:15px;transition:transform .3s}
+.card:hover .more svg{transform:translateX(4px)}
+
+/* CTA pair (home) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.duo__card{position:relative;border-radius:20px;padding:48px 44px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line);isolation:isolate;transition:transform .6s var(--ease),border-color .4s}
+.duo__card:hover{transform:translateY(-6px);border-color:rgba(232,176,60,.4)}
+.duo__card::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;transition:opacity .5s}
+.duo__card--inv{background:linear-gradient(140deg,#231d10,#13110c 60%)}
+.duo__card--inv::after{background:radial-gradient(circle at 100% 0%,rgba(232,176,60,.28),transparent 55%)}
+.duo__card--trade{background:linear-gradient(140deg,#1a1712,#0f0e0b 60%)}
+.duo__card--trade::after{background:radial-gradient(circle at 100% 0%,rgba(255,165,0,.18),transparent 55%)}
+.duo__card .h3{margin:16px 0 14px;font-size:clamp(30px,3vw,40px)}
+.duo__card p{color:var(--muted);max-width:440px}
+.duo__card .btn{align-self:flex-start;margin-top:30px}
+.duo__art{position:absolute;right:-30px;bottom:-30px;width:240px;height:240px;opacity:.16;z-index:-1;color:var(--gold);transition:transform 1s var(--ease)}
+.duo__card:hover .duo__art{transform:rotate(-8deg) scale(1.06)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.split--wide{grid-template-columns:1.1fr .9fr}
+@media (max-width:980px){.split,.split--wide{grid-template-columns:1fr;gap:48px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:s}
+.steps--5{grid-template-columns:repeat(5,1fr)}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.step{padding:0 18px;text-align:center;position:relative}
+.step__dot{width:56px;height:56px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:22px;position:relative;z-index:1;transition:background .4s,color .4s}
+.step:hover .step__dot{background:var(--gold);color:#111}
+.step h4{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:8px}
+.step p{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.steps,.steps--5{grid-template-columns:1fr 1fr;gap:40px 0}.steps::before{display:none}}
+@media (max-width:520px){.steps,.steps--5{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;padding-left:0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--line) 80%,transparent)}
+.tl__item{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:60px;position:relative}
+.tl__item::before{content:"";position:absolute;left:50%;top:10px;width:13px;height:13px;border:1px solid var(--gold);background:var(--bg);transform:translateX(-50%) rotate(45deg)}
+.tl__item.in::before{background:var(--gold);box-shadow:0 0 18px var(--gold);transition:.6s .3s}
+.tl__yr{font-family:var(--serif);font-size:56px;color:var(--gold);line-height:1;text-align:right}
+.tl__item:nth-child(even) .tl__yr{order:2;text-align:left}
+.tl__item:nth-child(even) .tl__body{order:1;text-align:right}
+.tl__body h4{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:8px}
+.tl__body p{color:var(--muted);font-size:15px}
+@media (max-width:760px){
+  .tl::before{left:7px}
+  .tl__item{grid-template-columns:1fr;gap:8px;padding-left:36px}
+  .tl__item::before{left:7px}
+  .tl__yr,.tl__item:nth-child(even) .tl__yr{text-align:left;order:0;font-size:42px}
+  .tl__item:nth-child(even) .tl__body{text-align:left;order:0}
+}
+
+/* map */
+.mapbox{position:relative;border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 30% 30%,#1a170f,#0c0b09 70%);padding:28px;overflow:hidden}
+#worldmap{width:100%;height:auto}
+.map-legend{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:14px}
+.map-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.arc{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-dasharray:4 6;opacity:.75;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.pin-ring{fill:none;stroke:var(--gold);transform-box:fill-box;transform-origin:center;animation:ring 2.6s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.8);opacity:0}}
+
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 15px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer;background:transparent;transition:.25s}
+.chip:hover{color:var(--text);border-color:var(--line)}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+
+/* ---------- Market terminal (Updates page) ---------- */
+.mkt{border:1px solid var(--line);border-radius:18px;background:#0a0907;overflow:hidden;font-family:var(--mono)}
+.mkt__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(232,176,60,.08),transparent);flex-wrap:wrap}
+.mkt__top h3{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.mkt__meta{font-size:11px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+.mkt__grid{display:grid;grid-template-columns:1fr 340px}
+@media (max-width:1000px){.mkt__grid{grid-template-columns:1fr}}
+.mkt__chart{padding:20px;border-right:1px solid var(--line-2);min-width:0}
+.mkt__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mkt__name{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.mkt__px{font-size:clamp(36px,4vw,50px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.mkt__chg{font-size:14px;margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 12px;font-size:11.5px;color:var(--muted);cursor:pointer;font-family:var(--mono);transition:.2s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--gold);color:#111;font-weight:700}
+.bench-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.bench-tabs button{background:#14120d;border:1px solid var(--line-2);color:var(--muted);padding:7px 12px;border-radius:8px;font-family:var(--mono);font-size:12px;cursor:pointer;transition:.2s}
+.bench-tabs button.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.chart-wrap{position:relative;height:420px;margin-top:10px}
+.chart-wrap canvas{width:100%;height:100%}
+.chart-tip{position:absolute;pointer-events:none;background:#16130d;border:1px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:11.5px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:3}
+.chart-tip b{color:var(--gold);display:block;font-size:13px}
+.mkt__kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);margin-top:16px}
+.mkt__kpis div{padding:12px 4px;font-size:11px;color:var(--dim)}
+.mkt__kpis b{display:block;font-size:14px;color:var(--text);font-weight:500;margin-top:2px}
+@media (max-width:600px){.mkt__kpis{grid-template-columns:repeat(2,1fr)}}
+.board{width:100%;border-collapse:collapse;font-size:12.5px}
+.board th{font-weight:500;text-align:right;color:var(--dim);font-size:10.5px;letter-spacing:.08em;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+.board th:first-child,.board td:first-child{text-align:left}
+.board td{padding:11px 14px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+.board tr{cursor:pointer;transition:background .2s}
+.board tbody tr:hover,.board tr.sel{background:var(--gold-soft)}
+.board td small{display:block;color:var(--dim);font-size:10px}
+.board td.sym{color:var(--text)}
+.board .spk{width:64px;height:22px;display:inline-block;vertical-align:middle}
+.mkt__side{display:flex;flex-direction:column;min-width:0}
+.mkt__side .pane{padding:16px 18px;border-bottom:1px solid var(--line-2)}
+.mkt__side .pane:last-child{border-bottom:0}
+.pane h5{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-bottom:12px}
+.spread{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line-2)}
+.spread:last-child{border-bottom:0}
+.spread span:first-child{color:var(--muted)}
+.fc svg{width:100%;height:120px}
+.fc-legend{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:4px}
+.mkt__src{padding:12px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#080706}
+
+/* home snapshot */
+.snap{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg-2)}
+.snap__cell{padding:26px 24px;border-right:1px solid var(--line-2);position:relative;font-family:var(--mono)}
+.snap__cell .s{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.snap__cell .p{font-size:30px;font-weight:600;margin:10px 0 2px;letter-spacing:-.02em;color:var(--text)}
+.snap__cell .c{font-size:12.5px}
+.snap__cell canvas{width:100%;height:42px;margin-top:14px}
+.snap__cell small{display:block;font-size:10px;color:var(--dim);margin-top:10px}
+.snap__news{padding:26px 26px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,rgba(232,176,60,.07),transparent)}
+.snap__news .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold)}
+.snap__news h4{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.2;margin:10px 0}
+.snap__news p{font-size:14px;color:var(--muted)}
+.snap__news a{color:var(--gold);font-size:13.5px;font-weight:600;margin-top:14px;display:inline-flex;gap:8px;align-items:center}
+@media (max-width:1000px){.snap{grid-template-columns:repeat(3,1fr)}.snap__news{grid-column:span 3;border-top:1px solid var(--line-2)}}
+@media (max-width:640px){.snap{grid-template-columns:1fr}.snap__cell{border-right:0;border-bottom:1px solid var(--line-2)}.snap__news{grid-column:auto}}
+
+/* posts */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:1000px){.posts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.posts{grid-template-columns:1fr}}
+.post{border:1px solid var(--line-2);border-radius:var(--radius);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s,opacity .4s}
+.post:hover{transform:translateY(-4px);border-color:var(--line)}
+.post.hide{display:none}
+.post__art{height:150px;position:relative;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.post__art svg{width:100%;height:100%}
+.post__body{padding:24px;flex:1;display:flex;flex-direction:column}
+.post__meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em}
+.post__meta .tag{color:var(--gold)}
+.post h4{font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.2;margin:12px 0 10px}
+.post p{font-size:14px;color:var(--muted);flex:1}
+.post .more{margin-top:16px;color:var(--gold);font-size:13px;font-weight:600}
+
+/* info cards (benchmarks) */
+.bench{border:1px solid var(--line-2);border-radius:var(--radius);padding:24px;background:var(--panel)}
+.bench__k{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.12em}
+.bench h4{font-family:var(--serif);font-size:24px;font-weight:500;margin:6px 0 8px}
+.bench p{font-size:14px;color:var(--muted)}
+.bench dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:12.5px;font-family:var(--mono)}
+.bench dt{color:var(--dim)}.bench dd{color:var(--text)}
+
+/* ---------- Team ---------- */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:860px){.team{grid-template-columns:1fr}}
+.person{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(160deg,var(--panel),var(--bg-2));transition:border-color .4s,transform .5s var(--ease);position:relative;overflow:hidden}
+.person:hover{border-color:var(--line);transform:translateY(-4px)}
+.avatar{width:150px;height:180px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(160deg,#2a2416,#14120d);border:1px solid var(--line);display:grid;place-items:center}
+.avatar span{font-family:var(--serif);font-size:58px;color:var(--gold);letter-spacing:.02em;position:relative;z-index:1}
+.avatar::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(232,176,60,.25),transparent 30%);animation:spin 8s linear infinite}
+.avatar::after{content:"";position:absolute;inset:1px;border-radius:13px;background:linear-gradient(160deg,#241f14,#12100c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.person .role{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.person h3{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1;margin:8px 0 12px}
+.person p{font-size:14.5px;color:var(--muted)}
+.person .contact{display:flex;flex-direction:column;gap:6px;margin-top:18px;font-family:var(--mono);font-size:12.5px}
+.person .contact a{display:inline-flex;gap:10px;align-items:center;color:var(--text);transition:color .2s}
+.person .contact a:hover{color:var(--gold)}
+.person .contact svg{width:14px;height:14px;color:var(--gold)}
+@media (max-width:560px){.person{grid-template-columns:1fr}.avatar{width:110px;height:130px}.avatar span{font-size:44px}}
+
+/* ---------- Forms ---------- */
+.form{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:40px;position:relative;overflow:hidden}
+@media (max-width:640px){.form{padding:24px 18px}}
+.form__route{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:10px 14px;border:1px dashed var(--line);border-radius:10px;margin-bottom:28px}
+.form__route b{color:var(--gold);font-weight:500}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+.field label{display:block;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;font-weight:500}
+.field label i{color:var(--gold);font-style:normal}
+.field input,.field select,.field textarea{width:100%;background:#0e0d0a;border:1px solid var(--line-2);border-radius:10px;padding:13px 14px;font-size:15px;transition:border-color .25s,box-shadow .25s;outline:none;appearance:none;-webkit-appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23e8b03c' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.field select option{background:#14120d}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,176,60,.12)}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--down)}
+.field .hint{font-size:11.5px;color:var(--dim);margin-top:6px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle label{margin:0;cursor:pointer}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle span{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border:1px solid var(--line-2);border-radius:12px;font-size:15px;color:var(--muted);transition:.25s;letter-spacing:0;font-weight:600;background:#0e0d0a}
+.toggle input:checked + span{border-color:var(--gold);color:#111;background:var(--gold)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{margin:0;cursor:pointer}
+.checks input{position:absolute;opacity:0;pointer-events:none}
+.checks span{display:inline-block;padding:9px 15px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;color:var(--muted);transition:.2s;letter-spacing:0;background:#0e0d0a}
+.checks input:checked + span{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.consent input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.form__foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:28px;flex-wrap:wrap}
+.form__ok{position:absolute;inset:0;background:linear-gradient(180deg,var(--panel),var(--bg-2));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .5s}
+.form.sent .form__ok{opacity:1;pointer-events:auto}
+.form__ok svg{width:74px;height:74px;color:var(--gold);margin-bottom:22px}
+.form__ok svg circle{stroke-dasharray:220;stroke-dashoffset:220}
+.form__ok svg path{stroke-dasharray:60;stroke-dashoffset:60}
+.form.sent .form__ok svg circle{animation:draw 1s var(--ease) forwards}
+.form.sent .form__ok svg path{animation:draw .6s .7s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.form__ok h3{font-family:var(--serif);font-size:34px;font-weight:500}
+.form__ok p{color:var(--muted);max-width:420px;margin-top:10px}
+.form__ok .ref{font-family:var(--mono);color:var(--gold);font-size:13px;margin-top:16px}
+
+/* side list */
+.aside-box{border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;background:var(--panel)}
+.aside-box + .aside-box{margin-top:18px}
+.aside-box h4{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:14px}
+.aside-box p{font-size:14px;color:var(--muted)}
+.aside-box .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-2);font-size:14px}
+.aside-box .row span:first-child{color:var(--muted)}
+.aside-box .row a{color:var(--text)}
+.aside-box .row a:hover{color:var(--gold)}
+
+/* status tracker */
+.tracker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:28px}
+.tracker div{position:relative;padding-top:20px;font-size:12.5px;color:var(--dim)}
+.tracker div::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:4px;background:var(--line-2)}
+.tracker div.done{color:var(--muted)}
+.tracker div.done::before{background:var(--gold)}
+.tracker div.now{color:var(--gold)}
+.tracker div.now::before{background:linear-gradient(90deg,var(--gold) 0 50%,var(--line-2) 50%);background-size:200% 100%;animation:prog 2.4s linear infinite}
+@keyframes prog{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (max-width:640px){.tracker{grid-template-columns:1fr 1fr}}
+
+/* locked ops preview */
+.locked{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d0c09}
+.locked__map{filter:blur(2px) saturate(.8);opacity:.6;height:420px}
+.locked__map svg{width:100%;height:100%}
+.locked__veil{position:absolute;top:0;left:0;right:0;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(12,11,9,.6),rgba(12,11,9,.92))}
+.locked__veil .lock{width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.locked__veil h4{font-family:var(--serif);font-size:30px;font-weight:500}
+.locked__veil p{color:var(--muted);max-width:440px;margin-top:8px;font-size:14.5px}
+.chart-wrap{}
+@media (max-width:640px){.chart-wrap{height:300px!important}.locked__veil h4{font-size:24px}.locked__veil p{font-size:13.5px}}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.kv div{padding:20px;border-right:1px solid var(--line-2);font-family:var(--mono)}
+.kv div:last-child{border-right:0}
+.kv small{font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+.kv b{display:block;font-size:22px;color:var(--muted);font-weight:500;margin-top:4px}
+@media (max-width:700px){.kv{grid-template-columns:1fr 1fr}.kv div:nth-child(2){border-right:0}}
+
+/* quote */
+.quote{font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);line-height:1.22;font-weight:400;max-width:980px}
+.quote em{color:var(--gold)}
+.quote-by{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;color:var(--muted)}
+.quote-by b{color:var(--text);font-weight:600}
+
+/* doc card (presentation) */
+.doc{display:flex;gap:22px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(232,176,60,.08),transparent)}
+.doc__thumb{width:86px;height:110px;flex:none;border-radius:6px;background:linear-gradient(160deg,#2a2416,#0f0d09);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:10px;position:relative;overflow:hidden;transition:transform .5s var(--ease)}
+.doc:hover .doc__thumb{transform:rotate(-4deg) translateY(-4px)}
+.doc__thumb b{font-family:var(--serif);font-size:11px;color:var(--gold);line-height:1.1}
+.doc__thumb i{display:block;height:3px;background:var(--line);margin-top:4px;border-radius:2px}
+.doc h4{font-family:var(--serif);font-size:22px;font-weight:500}
+.doc p{font-size:13.5px;color:var(--muted);margin:4px 0 12px}
+@media (max-width:520px){.doc{flex-direction:column;align-items:flex-start}}
+
+/* disclaimer */
+.disc{font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line-2);padding-top:22px;margin-top:40px}
+
+/* ---------- Big CTA band ---------- */
+.band{position:relative;border-radius:24px;padding:80px 60px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(120deg,#211b0e,#0e0d0a 70%);text-align:center}
+.band::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;left:50%;top:-340px;transform:translateX(-50%);background:radial-gradient(circle,rgba(232,176,60,.35),transparent 65%);filter:blur(10px)}
+.band > *{position:relative}
+.band .h2{max-width:780px;margin:18px auto 18px}
+.band p{color:var(--muted);max-width:560px;margin:0 auto 34px}
+.band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:640px){.band{padding:56px 22px}}
+
+/* ---------- Footer ---------- */
+.ftr{border-top:1px solid var(--line);margin-top:40px;padding:80px 0 30px;background:linear-gradient(180deg,var(--bg),#070605)}
+.ftr__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:50px}
+@media (max-width:900px){.ftr__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftr__grid{grid-template-columns:1fr}}
+.ftr h5{font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:600;margin-bottom:18px;text-transform:uppercase}
+.ftr ul{list-style:none}
+.ftr li{padding:5px 0;font-size:14px;color:var(--muted)}
+.ftr li a:hover{color:var(--gold)}
+.ftr address{font-style:normal;font-size:14px;color:var(--muted);line-height:1.8}
+.ftr__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid var(--line-2);font-size:12px;color:var(--dim)}
+.ftr__big{font-family:var(--serif);font-size:clamp(60px,12vw,180px);line-height:.9;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(232,176,60,.22);margin-top:60px;white-space:nowrap;overflow:hidden;user-select:none}
+
+/* cursor glow */
+.glow{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(232,176,60,.06),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s;left:-500px;top:-500px}
+@media (hover:none){.glow{display:none}}
+
+/* misc */
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;border:1px solid var(--line);color:var(--gold)}
+.pill--muted{color:var(--muted);border-color:var(--line-2)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0}
+.pump-beam{transform-origin:150px 52px;animation:pump 3.2s ease-in-out infinite}
+.pump-crank{transform-origin:196px 100px;animation:crank 3.2s linear infinite}
+@keyframes pump{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes crank{to{transform:rotate(360deg)}}
+.badge-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+
+/* ===== v2: original wordmark, dropdown nav, live data, new pages ===== */
+.brand{flex-direction:column;align-items:flex-start;gap:0}
+.brand__txt strong{font-family:Georgia,"Nimbus Roman No9 L",serif;font-weight:400;font-size:27px;letter-spacing:0;color:#FFA500;line-height:1}
+.brand__orn{width:168px;height:12px;color:#e8b03c;margin-top:5px}
+.dd{position:relative}
+.dd__btn{background:none;border:0;cursor:pointer;padding:8px 11px;font-size:13.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;transition:color .25s}
+.dd__btn svg{width:11px;height:11px;transition:transform .3s}
+.dd:hover .dd__btn,.dd:focus-within .dd__btn,.dd__btn.active{color:var(--text)}
+.dd:hover .dd__btn svg,.dd:focus-within .dd__btn svg{transform:rotate(180deg)}
+.dd__btn.active{box-shadow:inset 0 -1px 0 var(--gold)}
+.dd__menu{position:absolute;top:calc(100% + 10px);left:-6px;min-width:300px;padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(18,17,14,.98);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(6px);pointer-events:none;transition:.25s var(--ease)}
+.dd__menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .dd__menu,.dd:focus-within .dd__menu{opacity:1;transform:none;pointer-events:auto}
+.nav .dd__menu a{display:block;padding:11px 14px;border-radius:9px;color:var(--text);font-size:14px}
+.nav .dd__menu a::after{display:none}
+.nav .dd__menu a small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.nav .dd__menu a:hover,.nav .dd__menu a.active{background:var(--gold-soft)}
+.nav .dd__menu a.active{color:var(--gold)}
+@media (max-width:1180px){
+  .dd__btn{padding:22px 8px 6px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)!important;pointer-events:none;box-shadow:none!important}
+  .dd__btn svg{display:none}
+  .dd__menu{position:static;opacity:1;transform:none;pointer-events:auto;background:none;border:0;box-shadow:none;padding:0;min-width:0;backdrop-filter:none}
+  .nav .dd__menu a{font-family:var(--serif);font-size:20px;padding:12px 8px;border-radius:0;border-bottom:1px solid var(--line-2)}
+  .nav .dd__menu a small{display:none}
+  .nav .dd__menu a:hover,.nav .dd__menu a.active{background:none}
+  .nav{overflow-y:auto}
+}
+.live--on{color:var(--up)}
+.live--wait{color:var(--amber)}.live--wait::before{background:var(--amber)}
+.live--off{color:var(--down)}.live--off::before{background:var(--down);animation:none}
+.tvmini{height:120px;margin-top:10px;position:relative}
+.tvmini--sm{height:64px;margin-top:12px}
+.tvmini iframe{border:0}
+.tvmini--none{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--dim);border:1px dashed var(--line-2);border-radius:8px;line-height:1.7}
+.tvmain{height:460px;margin-top:10px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#0a0907;position:relative}
+.tvmain::before{content:"Loading live chart from TradingView…";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.tvmain > *{position:relative;z-index:1}
+@media (max-width:640px){.tvmain{height:340px}}
+.board td.at{color:var(--muted);font-size:11.5px}
+.board tr.notv{cursor:default}
+.board td.at small{color:var(--amber)}
+.mkt__src a{color:var(--gold)}
+.scale{display:flex;align-items:center;gap:18px;padding:34px 0;border-bottom:1px solid var(--line)}
+.scale__item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.scale__n{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:var(--gold);margin-bottom:8px}
+.scale__item b{font-family:var(--serif);font-weight:500;font-size:21px}
+.scale__item small{color:var(--muted);font-size:13px}
+.scale__bar{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden;min-width:30px}
+.scale__bar i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:sweep 2.8s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (max-width:760px){.scale{flex-direction:column;align-items:flex-start}.scale__bar{width:1px;min-width:0;height:28px;flex:none;margin-left:23px}.scale__bar i{animation:none;background:var(--gold);opacity:.5}}
+.card--cta{border-style:dashed;border-color:var(--line);background:linear-gradient(135deg,rgba(232,176,60,.08),transparent)}
+.svc .card h3{font-size:24px}
+.heritage{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.heritage img{width:100%;height:auto;display:block;filter:sepia(.25) saturate(.9)}
+.heritage figcaption{padding:12px 16px;font-size:12.5px;color:var(--muted)}
+.duo__card--svc{background:linear-gradient(140deg,#1d1810,#0e0d0a 60%)}
+.duo__card--svc::after{background:radial-gradient(circle at 100% 0%,rgba(232,176,60,.2),transparent 55%)}
+.duo__card--jv{background:linear-gradient(140deg,#17140f,#0d0c0a 60%)}
+.duo__card--jv::after{background:radial-gradient(circle at 100% 100%,rgba(255,165,0,.14),transparent 55%)}
+.duo--sm .duo__card{min-height:300px;padding:40px}
+.split--form{grid-template-columns:1.35fr .65fr;align-items:flex-start}
+@media (max-width:980px){.split--form{grid-template-columns:1fr}}
+
+/* ===== v3: LIGHT THEME — warm ivory with dark "terminal" islands ===== */
+:root{
+  --bg:#f7f3ea; --bg-2:#efe8d9; --panel:#ffffff; --panel-2:#faf6ee;
+  --line:rgba(170,120,20,.24); --line-2:rgba(50,38,14,.10);
+  --gold:#b07f0c; --gold-2:#d9a21b; --amber:#cf7a00; --gold-soft:rgba(190,140,20,.10);
+  --text:#1d1a14; --muted:#5b5446; --dim:#8b826f; --up:#13895a; --down:#cc3838;
+}
+/* dark islands keep the original charcoal palette */
+.tape,.term,.mkt,.snap,.locked,.band,.ftr,.doc__thumb{
+  --bg:#0c0b09; --bg-2:#12110e; --panel:#18160f; --panel-2:#1f1c15;
+  --line:rgba(232,176,60,.14); --line-2:rgba(255,255,255,.07);
+  --gold:#e8b03c; --gold-2:#fcc20c; --amber:#ffa500; --gold-soft:rgba(232,176,60,.12);
+  --text:#efe9dc; --muted:#a59c89; --dim:#6f6858; --up:#3ecf8e; --down:#ff5c5c;
+  color:var(--text);
+}
+.ftr .brand__txt strong{color:#FFA500}
+.brand__txt strong{color:#e08a00}
+body::before{opacity:.025}
+.btn--gold{background:linear-gradient(135deg,#fcc20c,#e8b03c 55%,#c98a1a);color:#1a1408;box-shadow:0 10px 26px -12px rgba(176,127,12,.55)}
+.btn--gold:hover{box-shadow:0 16px 36px -14px rgba(176,127,12,.7)}
+.hdr.scrolled{background:rgba(247,243,234,.88);box-shadow:0 8px 30px -20px rgba(60,40,10,.25)}
+.menu-open .hdr{background:var(--bg)!important}
+@media (max-width:1180px){.nav{background:rgba(247,243,234,.98)}}
+.dd__menu{background:rgba(255,253,248,.98);box-shadow:0 30px 60px -24px rgba(60,40,10,.3)}
+.hero::after{background:radial-gradient(ellipse 70% 60% at 30% 40%,transparent,var(--bg) 88%)}
+.hero__badge{background:rgba(255,255,255,.75)}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -22px rgba(60,40,10,.25)}
+.card:hover{box-shadow:0 30px 60px -30px rgba(60,40,10,.35)}
+.card::before{background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(232,176,60,.14),transparent 45%)}
+.duo__card{box-shadow:0 20px 50px -34px rgba(60,40,10,.35)}
+.duo__card--inv{background:linear-gradient(140deg,#fff6e0,#f6ecd6 60%)}
+.duo__card--trade{background:linear-gradient(140deg,#ffffff,#f3ecdd 60%)}
+.duo__card--svc{background:linear-gradient(140deg,#fdf3dc,#f4ead3 60%)}
+.duo__card--jv{background:linear-gradient(140deg,#ffffff,#f2ebdc 60%)}
+.duo__art{opacity:.12}
+.mapbox{background:radial-gradient(ellipse at 30% 30%,#fffbf2,#f0e8d6 75%);box-shadow:0 20px 50px -34px rgba(60,40,10,.3)}
+.avatar{background:linear-gradient(160deg,#fbf2dc,#efe2c3)}
+.avatar::after{background:linear-gradient(160deg,#fdf6e6,#f3e7cc)}
+.avatar span{color:#a0730a}
+.person,.aside-box,.bench,.post,.form{box-shadow:0 14px 40px -30px rgba(60,40,10,.3)}
+.field input,.field select,.field textarea{background:#fff}
+.field select option{background:#fff}
+.toggle span,.checks span{background:#fff}
+.toggle input:checked + span{color:#1a1408}
+.bench-tabs button{background:#14120d}
+.post__art{border-bottom-color:rgba(0,0,0,.06)}
+.phero::before{background:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(232,176,60,.22),transparent 60%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(255,165,0,.08),transparent 60%)}
+.glow{background:radial-gradient(circle,rgba(232,176,60,.10),transparent 60%)}
+.sec--alt{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.ftr{background:linear-gradient(180deg,#14120e,#070605);margin-top:60px}
+.stat__n{color:var(--gold)}
+.scale__n{background:#fff}
+.step__dot{background:#fff}
+.tl__item::before{background:#fff}
+.locked__veil{background:radial-gradient(ellipse at center,rgba(12,11,9,.55),rgba(12,11,9,.92))}
+.term{box-shadow:0 40px 80px -36px rgba(40,25,5,.55)}
+.mkt,.snap{box-shadow:0 30px 70px -40px rgba(40,25,5,.5)}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23111'/%3E%3Ctext x='20' y='29' font-family='Georgia,serif' font-size='27' fill='%23FFA500' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcc20c"/><stop offset=".55" stop-color="#e8b03c"/><stop offset="1" stop-color="#b9781a"/></linearGradient>
+  </defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5c4 5.2 7 9 7 12.5a7 7 0 0 1-14 0c0-3.5 3-7.3 7-12.5z"/><path d="M9 15a3 3 0 0 0 3 3" stroke-linecap="round"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C10.5 9 9 7.5 9 5.5 6.5 8 5 11.5 5 15a7 7 0 0 0 7 7z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-1.5-3-2-4.5-1 1-1.5 2-1.5 2.5-.6-.5-1-1-1-2-1 1-1.5 2.5-1.5 4a3 3 0 0 0 3 3z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M16 7h4v4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1 1 0 0 0 3-3"/><path d="M14 14l2.5 2.5a1 1 0 0 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 0 1-3-3l2.8-2.8a5 5 0 0 1 6.4-.6l.5.3a3 3 0 0 0 2 .5L21 4"/><path d="M21 3l1 11h-2"/><path d="M3 3L2 14l6.5 6.5a1 1 0 0 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5h18l-2 5"/><path d="M6 12V7h8l3 5M10 7V3"/></symbol>
+  <symbol id="i-barrel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="4.5" rx="7" ry="2.5"/><path d="M5 4.5v15c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-15"/><path d="M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 15c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="orn" viewBox="0 0 168 12" fill="none" stroke="currentColor"><path d="M2 6H66M102 6H166" stroke-width=".9"/><path d="M84 1.2L88.8 6 84 10.8 79.2 6Z" fill="currentColor" stroke="none"/><path d="M78.5 6c-2.6-3.8-7.2-4.4-9.6 0 2.4 4.4 7 3.8 9.6 0zM89.5 6c2.6-3.8 7.2-4.4 9.6 0-2.4 4.4-7 3.8-9.6 0z" stroke-width="1"/><circle cx="68" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="100" cy="6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-frac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M12 14l-6-3M12 14l6-3M12 18l-7-2M12 18l7-2M12 10l-4-3M12 10l4-3"/></symbol>
+  <symbol id="i-drill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22L12 2l4 20"/><path d="M9.5 15h5M10.5 9h3M6 22h12"/><path d="M12 2v3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="19" fill="none" stroke="url(#gGold)" stroke-width="1"/>
+    <circle cx="20" cy="20" r="15.5" fill="none" stroke="url(#gGold)" stroke-width=".5" opacity=".6"/>
+    <path d="M20 7.5c4.6 6.2 8 10.4 8 14.5a8 8 0 0 1-16 0c0-4.1 3.4-8.3 8-14.5z" fill="url(#gGold)"/>
+    <path d="M17 18.5h6M17 22h5M17 25.5h6M17 18.5v7" stroke="#14110a" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="glow" id="glow"></div>
+
+<!-- ============ TICKER TAPE ============ -->
+<div class="tape" aria-label="Indicative energy prices">
+  <div class="tape__label"><i></i>MARKETS</div>
+  <div class="tape__track" id="tape"></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="#/" class="brand" aria-label="Elvins Oil LLC home">
+      <span class="brand__txt"><strong>Elvins Oil LLC</strong></span><svg class="brand__orn" aria-hidden="true"><use href="#orn"/></svg>
+    </a>
+    <nav class="nav" id="nav">
+      <div class="dd"><button class="dd__btn" type="button">Company <svg><use href="#i-chev"/></svg></button>
+        <div class="dd__menu">
+          <a href="#/about" data-r="about">About Elvins<small>History, core values &amp; global network</small></a>
+          <a href="#/leadership" data-r="leadership">Leadership<small>Meet our team</small></a>
+        </div></div>
+      <div class="dd"><button class="dd__btn" type="button">What we do <svg><use href="#i-chev"/></svg></button>
+        <div class="dd__menu">
+          <a href="#/trading" data-r="trading">Trading &amp; Marketing<small>Crude oil, natural gas &amp; jet fuel</small></a>
+          <a href="#/services" data-r="services">Oilfield Services<small>Fracturing, re-drilling &amp; contract operations</small></a>
+          <a href="#/acquisition" data-r="acquisition">Acquisition Strategy<small>Acquiring &amp; developing US assets</small></a>
+        </div></div>
+      <a href="#/investors" data-r="investors">Investors</a>
+      <a href="#/ventures" data-r="ventures">Acquisitions &amp; JV</a>
+      <a href="#/updates" data-r="updates">Market &amp; Updates</a>
+      <a href="#/trade" data-r="trade" class="btn btn--gold btn--sm">Trade Enquiries <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =====================================================
+     HOME
+     ===================================================== -->
+<section class="page" data-page="home">
+
+  <div class="hero">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="wrap hero__in">
+      <div>
+        <div class="hero__badge"><b>NEW</b> Strategy update: acquiring producing US assets</div>
+        <h1 class="h1">
+          <span class="line"><span>Trading heritage.</span></span>
+          <span class="line"><span>Upstream</span></span>
+          <span class="line"><span><em>ambition.</em></span></span>
+        </h1>
+        <p class="lead">Since 1989, Elvins Oil LLC has bought and sold crude oil, natural gas and jet fuel for major oil companies and international airlines. We are now building on that trading base to acquire and develop producing oil and gas assets in the United States.</p>
+        <div class="hero__cta">
+          <a href="#/investors" class="btn btn--gold">Investor Enquiries <svg><use href="#i-arrow"/></svg></a>
+          <a href="#/trade" class="btn btn--ghost">Discuss a Trade <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <div class="term" id="heroTerm">
+        <div class="term__bar"><span class="dots"><i></i><i></i><i></i></span><span>EOL › ENERGY MONITOR</span><span class="live js-feed-status">CONNECTING</span></div>
+        <div class="term__main">
+          <div class="term__sym"><strong id="htSym">BRENT CRUDE</strong><span id="htUnit">USD/bbl</span></div>
+          <div class="term__px" id="htPx">—</div>
+          <div class="term__chg" id="htChg">—</div>
+          <div class="tvmini" id="htChart"></div>
+        </div>
+        <div class="term__rows" id="htRows"></div>
+        <div class="term__foot"><span>Live · OilPriceAPI / TradingView</span><span id="htTime">—</span></div>
+      </div>
+    </div>
+
+    <div class="dunes" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="dn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9b4"/><stop offset="1" stop-color="#f7f3ea"/></linearGradient>
+          <linearGradient id="dn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e4c6"/><stop offset="1" stop-color="#f7f3ea"/></linearGradient>
+        </defs>
+        <path d="M0 140 C 200 90, 380 120, 560 110 S 900 60, 1100 100 S 1340 120, 1440 96 V220 H0Z" fill="url(#dn1)" opacity=".85"/>
+        <!-- pumpjack -->
+        <g transform="translate(1040,30) scale(.62)" fill="none" stroke="#b07f0c" stroke-width="2.4" opacity=".8">
+          <path d="M120 120 L150 52 L180 120" />
+          <path d="M100 120 H220" />
+          <g class="pump-beam"><path d="M70 50 H235" stroke-width="5"/><path d="M60 36 Q50 50 60 70 L74 62 L74 40Z" fill="#b07f0c"/><path d="M66 66 V112"/></g>
+          <g class="pump-crank"><circle cx="196" cy="100" r="12"/><path d="M196 100 L208 100"/></g>
+          <path d="M228 52 L196 100" opacity=".6"/>
+        </g>
+        <path d="M0 170 C 240 130, 480 180, 720 160 S 1180 130, 1440 160 V220 H0Z" fill="url(#dn2)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><div class="stat__n" data-count="1989" data-nofmt>0</div><div class="stat__l">Incorporated in Toronto, Ontario</div></div>
+      <div class="stat"><div class="stat__n"><span data-count="35">0</span><sup>+</sup></div><div class="stat__l">Years in global energy markets</div></div>
+      <div class="stat"><div class="stat__n" data-count="6">0</div><div class="stat__l">Representative offices across 4 countries</div></div>
+      <div class="stat"><div class="stat__n" data-count="7">0</div><div class="stat__l">Core markets: Americas, Europe, Middle East &amp; Asia</div></div>
+      <div class="stat"><div class="stat__n" data-count="3">0</div><div class="stat__l">Product lines: crude oil, natural gas &amp; jet fuel</div></div>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <section class="sec">
+    <div class="wrap split split--wide">
+      <div class="rv">
+        <span class="eyebrow">Who we are</span>
+        <h2 class="h2" style="margin:18px 0 24px">A trader's discipline,<br>applied to <em>producing assets.</em></h2>
+        <p class="lead">Elvins Oil LLC was founded by Harry L. Elvins after a business trip to Dubai. It started in logistics, delivering oil and gas to distribution centres across North America. Since 1998 it has worked in oil and gas resale, buying from domestic and international majors and supplying oil companies and airlines worldwide.</p>
+        <p class="lead" style="margin-top:18px">The next step is upstream. We plan to acquire producing US oil and gas assets with a strong base of producing wells, run them efficiently, and grow them through a disciplined development programme. Our trading desk then markets the barrels.</p>
+        <div class="badge-list">
+          <span class="pill">Crude Oil</span><span class="pill">Natural Gas</span><span class="pill">Jet Fuel</span><span class="pill pill--muted">US Upstream</span>
+        </div>
+      </div>
+      <div class="grid rv rv-d2" style="gap:18px">
+        <a href="#/trading" class="card">
+          <div class="ico"><svg><use href="#i-ship"/></svg></div>
+          <h3>Trading &amp; Marketing</h3>
+          <p>More than 35 years of buying and selling physical crude oil, gas and jet fuel between majors, distributors and airlines.</p>
+          <span class="more">Explore trading <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="#/acquisition" class="card">
+          <div class="ico"><svg><use href="#i-target"/></svg></div>
+          <h3>Acquire &amp; Develop</h3>
+          <p>We look for US assets weighted toward proved developed producing (PDP) wells, with development upside and a clear route to market.</p>
+          <span class="more">View strategy <svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- duo CTA -->
+  <section class="sec--tight" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="duo__card duo__card--inv rv">
+        <svg class="duo__art"><use href="#i-chart"/></svg>
+        <div>
+          <span class="eyebrow">For investors, lenders &amp; partners</span>
+          <h3 class="h3">Investor Enquiries</h3>
+          <p>Read our acquisition and development strategy, meet the leadership team and request the approved company presentation. After an NDA is signed, we share detailed transaction materials through a secure data room.</p>
+        </div>
+        <a href="#/investors" class="btn btn--gold">Contact Investor Relations <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="duo__card duo__card--trade rv rv-d2">
+        <svg class="duo__art"><use href="#i-barrel"/></svg>
+        <div>
+          <span class="eyebrow">For buyers, sellers &amp; commercial partners</span>
+          <h3 class="h3">Discuss a Trade</h3>
+          <p>Buying or selling crude oil, natural gas or jet fuel? Tell us the product, specification, volume, delivery point and timing. Our trading desk will reply directly.</p>
+        </div>
+        <a href="#/trade" class="btn btn--ghost">Submit a Trade Enquiry <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- services + ventures -->
+  <section class="sec--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv" style="margin-bottom:34px"><div><span class="eyebrow">More ways to work with Elvins</span></div></div>
+      <div class="duo duo--sm">
+        <div class="duo__card duo__card--svc rv">
+          <svg class="duo__art"><use href="#i-drill"/></svg>
+          <div>
+            <span class="eyebrow">For operators &amp; asset owners</span>
+            <h3 class="h3">Oilfield Services &amp; Contract Operations</h3>
+            <p>Hydraulic fracturing, refracturing, re-drilling and well redevelopment, from single-well assignments to field-wide programmes.</p>
+          </div>
+          <a href="#/services" class="btn btn--gold">Discuss an Operations Contract <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="duo__card duo__card--jv rv rv-d2">
+          <svg class="duo__art"><use href="#i-hand"/></svg>
+          <div>
+            <span class="eyebrow">For asset owners &amp; partners</span>
+            <h3 class="h3">Acquisitions &amp; Joint Ventures</h3>
+            <p>Selling producing assets, looking for a JV or farm-in partner, or exploring a new venture? Let's start a confidential conversation.</p>
+          </div>
+          <a href="#/ventures" class="btn btn--ghost">Submit an Opportunity <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- market snapshot + latest update -->
+  <section class="sec--tight">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="eyebrow">Market snapshot</span><h2 class="h2">Benchmarks <em>today</em></h2></div>
+        <a href="#/updates" class="btn btn--ghost">View Latest Updates <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="snap rv" id="snap">
+        <!-- filled by JS -->
+        <div class="snap__news">
+          <div>
+            <span class="tag">COMPANY NEWS · <span class="js-date-recent">24 NOV 2026</span></span>
+            <h4>Elvins Oil LLC sets out its strategy to acquire and develop producing US oil and gas assets</h4>
+            <p>The plan builds on 35 years of trading to grow a portfolio of US upstream assets weighted toward producing wells.</p>
+          </div>
+          <a href="#/updates">Read the update <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- strategy steps -->
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center">
+        <div style="margin:0 auto"><span class="eyebrow">How we create value</span><h2 class="h2">From the trading desk<br>to the <em>wellhead.</em></h2></div>
+      </div>
+      <div class="steps rv">
+        <div class="step"><div class="step__dot">I</div><h4>Source</h4><p>We buy product from domestic and international majors through relationships built over three decades.</p></div>
+        <div class="step"><div class="step__dot">II</div><h4>Trade</h4><p>We market crude oil, gas and jet fuel to oil companies, distributors and airlines in 7 core markets.</p></div>
+        <div class="step"><div class="step__dot">III</div><h4>Acquire</h4><p>We buy US assets weighted toward producing wells, priced for cash flow, with clear upside.</p></div>
+        <div class="step"><div class="step__dot">IV</div><h4>Develop</h4><p>We improve existing production, then grow it through a funded, disciplined development programme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- global network -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="eyebrow">Our global network</span><h2 class="h2">Headquartered in Toronto.<br><em>Trading worldwide.</em></h2></div>
+        <p class="muted" style="max-width:380px">Representative offices in Calgary, Palm Beach, New York, London and Zagreb, with mandate representatives across the globe.</p>
+      </div>
+      <div class="mapbox rv">
+        <svg class="worldmap" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="map-legend"><span><i style="background:#e8a30c"></i>Headquarters</span><span><i style="background:#e8b03c;opacity:.7"></i>Representative office</span><span><i style="background:transparent;border:1px solid #e8b03c"></i>Core market</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- quote -->
+  <section class="sec sec--alt">
+    <div class="wrap rv">
+      <span class="eyebrow">From our founder</span>
+      <p class="quote" style="margin-top:28px">"We built Elvins on <em>relationships and due diligence.</em> Those same principles now guide how we buy, run and grow producing assets in the United States."</p>
+      <div class="quote-by"><svg width="84" height="12" style="color:var(--gold)"><use href="#orn"/></svg><span><b>Harry L. Elvins</b> · Founder, CEO &amp; President</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="band rv">
+        <span class="eyebrow">Let's talk</span>
+        <h2 class="h2">Partner with a company that knows <em>both sides</em> of the barrel.</h2>
+        <p>Whether you invest, lend or trade physical product, our leadership team will respond directly.</p>
+        <div class="row"><a href="#/investors" class="btn btn--gold">Investor Enquiries <svg><use href="#i-arrow"/></svg></a><a href="#/trade" class="btn btn--ghost">Discuss a Trade</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     ABOUT
+     ===================================================== -->
+<section class="page" data-page="about">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / About</div>
+      <h1 class="h1">Over three decades in <em>energy markets.</em></h1>
+      <p class="lead">Founded in Toronto in 1989, Elvins Oil LLC moved from logistics into international trading. It is now building a portfolio of producing US assets.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">Our story</span>
+        <h2 class="h2" style="margin:18px 0 24px">Founded on a trip to <em>Dubai.</em></h2>
+        <p class="lead">Before founding Elvins Oil, Harry L. Elvins was a senior Transportation Representative at Gulf Oil Canada, which later became part of Petro-Canada. In that role he saw the opportunities opening up in emerging markets around the world.</p>
+        <p class="lead" style="margin-top:18px">After a business and fact-finding trip to Dubai, and with a long list of international contacts, he incorporated Elvins Oil LLC in Ontario in September 1989.</p>
+      </div>
+      <div class="rv rv-d2">
+        <div class="aside-box">
+          <h4>At a glance</h4>
+          <div class="row"><span>Founded</span><span>September 1989</span></div>
+          <div class="row"><span>Headquarters</span><span>Toronto, Canada</span></div>
+          <div class="row"><span>Representative offices</span><span>Calgary · Palm Beach · New York · London · Zagreb</span></div>
+          <div class="row"><span>Products</span><span>Crude oil · Natural gas · Jet fuel</span></div>
+          <div class="row"><span>Counterparties</span><span>Major oil companies &amp; international airlines</span></div>
+          <div class="row"><span>Strategy</span><span>Acquire &amp; develop producing US assets</span></div>
+        </div>
+        <figure class="heritage"><img src="https://img1.wsimg.com/isteam/ip/477598be-bc2c-4e2c-b48c-54bc4d6bd4ab/legacy/bg_srrz.jpg" alt="Desert banner from the original Elvins Oil LLC website" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>From the original Elvins Oil LLC website</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center"><div style="margin:0 auto"><span class="eyebrow">Company history</span><h2 class="h2">Milestones</h2></div></div>
+      <div class="tl">
+        <div class="tl__item rv"><div class="tl__yr">Pre-1989</div><div class="tl__body"><h4>Gulf Oil Canada</h4><p>Harry L. Elvins works as a senior Transportation Representative at Gulf Oil Canada, building the international network the company still relies on.</p></div></div>
+        <div class="tl__item rv"><div class="tl__yr">1989</div><div class="tl__body"><h4>Elvins Oil LLC incorporated</h4><p>After a fact-finding trip to Dubai, Elvins Oil LLC is incorporated in Ontario, Canada, as a logistics company delivering oil and gas across North America.</p></div></div>
+        <div class="tl__item rv"><div class="tl__yr">1998</div><div class="tl__body"><h4>Move into trading</h4><p>The logistics business is sold to independent owner-operators. Elvins moves into the oil and gas resale market.</p></div></div>
+        <div class="tl__item rv"><div class="tl__yr">2000s</div><div class="tl__body"><h4>Global network</h4><p>Representative offices open in Calgary, Palm Beach, London, New York and Zagreb. The company supplies majors and international airlines.</p></div></div>
+        <div class="tl__item rv"><div class="tl__yr">2026</div><div class="tl__body"><h4>Upstream strategy</h4><p>Elvins announces its plan to acquire and develop producing US oil and gas assets and expands its leadership team.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Our core values</span><h2 class="h2">What we stand for</h2></div><p class="muted" style="max-width:380px">These values have guided Elvins since its founding.</p></div>
+      <div class="grid g3">
+        <div class="card rv"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Due diligence</h3><p>We run efficient operations with a strong focus on due diligence for every client and counterparty.</p></div>
+        <div class="card rv rv-d1"><div class="ico"><svg><use href="#i-coins"/></svg></div><h3>Capital &amp; liquidity</h3><p>We keep strong capital and liquidity so we can act decisively when opportunities arise.</p></div>
+        <div class="card rv rv-d2"><div class="ico"><svg><use href="#i-hand"/></svg></div><h3>Customer service</h3><p>We provide excellent service and build relationships that last for decades.</p></div>
+        <div class="card rv"><div class="ico"><svg><use href="#i-cog"/></svg></div><h3>Operating excellence</h3><p>We operate safely and efficiently, from the trading desk to the field.</p></div>
+        <div class="card rv rv-d1"><div class="ico"><svg><use href="#i-bulb"/></svg></div><h3>Innovation</h3><p>We bring new thinking to sourcing, structuring and running energy assets.</p></div>
+        <div class="card rv rv-d2"><div class="ico"><svg><use href="#i-book"/></svg></div><h3>Professional development</h3><p>We keep developing our skills in every area of the business.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Our global network</span><h2 class="h2">Markets we serve</h2></div>
+        <div class="chips"><span class="chip">USA</span><span class="chip">Canada</span><span class="chip">Brazil</span><span class="chip">Russia</span><span class="chip">China</span><span class="chip">India</span><span class="chip">Middle East</span></div>
+      </div>
+      <div class="mapbox rv"><svg class="worldmap" viewBox="0 0 1000 420"></svg>
+        <div class="map-legend"><span><i style="background:#e8a30c"></i>Headquarters</span><span><i style="background:#e8b03c;opacity:.7"></i>Representative office</span><span><i style="background:transparent;border:1px solid #e8b03c"></i>Core market</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     TRADING & MARKETING
+     ===================================================== -->
+<section class="page" data-page="trading">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Trading &amp; Marketing</div>
+      <h1 class="h1">Physical energy trading, <em>since 1989.</em></h1>
+      <p class="lead">We buy product from domestic and international majors and supply oil companies, distributors and airlines around the world.</p>
+      <div class="phero__cta"><a href="#/trade" class="btn btn--gold">Submit a Trade Enquiry <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:-1px">
+    <div class="stats rv">
+      <div class="stat"><div class="stat__n" data-count="3">0</div><div class="stat__l">Product lines traded</div></div>
+      <div class="stat"><div class="stat__n" data-count="7">0</div><div class="stat__l">Core markets served</div></div>
+      <div class="stat"><div class="stat__n" data-count="6">0</div><div class="stat__l">Representative offices</div></div>
+      <div class="stat"><div class="stat__n"><span data-count="35">0</span><sup>+</sup></div><div class="stat__l">Years of counterparty relationships</div></div>
+      <div class="stat"><div class="stat__n" data-count="24">0</div><div class="stat__l">Hour desk coverage via global representatives</div></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">What we trade</span><h2 class="h2">Products</h2></div></div>
+      <div class="grid g3">
+        <div class="card rv"><span class="num">01 / CRUDE OIL</span><div class="ico"><svg><use href="#i-drop"/></svg></div><h3>Crude Oil</h3><p>Spot and term cargoes of light sweet and medium sour grades, priced against the major benchmarks.</p>
+          <ul><li>Light sweet &amp; medium sour grades</li><li>Priced against Brent, WTI and Dubai</li><li>FOB, CIF and DAP delivery</li></ul></div>
+        <div class="card rv rv-d1"><span class="num">02 / NATURAL GAS</span><div class="ico"><svg><use href="#i-flame"/></svg></div><h3>Natural Gas</h3><p>Pipeline gas and LNG for distributors and industrial buyers, priced to Henry Hub and regional hubs.</p>
+          <ul><li>Pipeline gas &amp; LNG</li><li>Priced to Henry Hub &amp; regional hubs</li><li>Spot and term agreements</li></ul></div>
+        <div class="card rv rv-d2"><span class="num">03 / JET FUEL</span><div class="ico"><svg><use href="#i-plane"/></svg></div><h3>Jet Fuel</h3><p>Jet A-1 and Jet A supply for domestic and international airlines, built on long-standing aviation relationships.</p>
+          <ul><li>Jet A-1 / Jet A</li><li>Airline &amp; into-plane supply</li><li>Term &amp; seasonal contracts</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">Capabilities</span>
+        <h2 class="h2" style="margin:18px 0 24px">Logistics in our DNA. <em>Diligence</em> in every deal.</h2>
+        <p class="lead">Elvins began by delivering oil and gas to distribution centres across North America. That logistics background shapes how we structure every trade today.</p>
+      </div>
+      <div class="grid g2 rv rv-d2" style="gap:16px">
+        <div class="card"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3 style="font-size:22px">Sourcing</h3><p>Direct supply from domestic and international major oil companies.</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-ship"/></svg></div><h3 style="font-size:22px">Logistics</h3><p>We coordinate shipping, storage and delivery, informed by our origins in distribution.</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3 style="font-size:22px">KYC &amp; compliance</h3><p>Every counterparty goes through full due diligence before any trade.</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-chart"/></svg></div><h3 style="font-size:22px">Market intelligence</h3><p>We price against live benchmarks and the forward curve.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center"><div style="margin:0 auto"><span class="eyebrow">How a trade works</span><h2 class="h2">From enquiry to <em>delivery</em></h2></div></div>
+      <div class="steps steps--5 rv">
+        <div class="step"><div class="step__dot">1</div><h4>Enquiry</h4><p>You send us the product, specification, volume and delivery point.</p></div>
+        <div class="step"><div class="step__dot">2</div><h4>KYC</h4><p>Both sides complete compliance and due diligence checks.</p></div>
+        <div class="step"><div class="step__dot">3</div><h4>Offer</h4><p>We agree indicative terms, pricing basis and Incoterms.</p></div>
+        <div class="step"><div class="step__dot">4</div><h4>Contract</h4><p>We sign the contract and agree inspection and payment instruments.</p></div>
+        <div class="step"><div class="step__dot">5</div><h4>Delivery</h4><p>We load, ship and deliver, with independent inspection.</p></div>
+      </div>
+      <div class="band rv" style="margin-top:90px">
+        <span class="eyebrow">Buyers &amp; sellers</span>
+        <h2 class="h2">Have product to move, or <em>a requirement</em> to fill?</h2>
+        <p>Send us the details and our trading desk will reply directly.</p>
+        <div class="row"><a href="#/trade" class="btn btn--gold">Submit a Trade Enquiry <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     ACQUISITION STRATEGY
+     ===================================================== -->
+<section class="page" data-page="acquisition">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Acquisition Strategy</div>
+      <h1 class="h1">Acquire. Optimise. <em>Develop.</em></h1>
+      <p class="lead">We plan to build a portfolio of producing US oil and gas assets, bought for cash flow and grown with discipline.</p>
+      <div class="phero__cta"><a href="#/investors" class="btn btn--gold">Contact Investor Relations <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap split split--wide">
+      <div class="rv">
+        <span class="eyebrow">Investment thesis</span>
+        <h2 class="h2" style="margin:18px 0 24px">Producing barrels, bought with a <em>trader's eye.</em></h2>
+        <p class="lead">We buy producing US onshore assets at sensible valuations. We focus on cash flow from existing wells, run them more efficiently, and develop further only where the returns justify it.</p>
+        <p class="lead" style="margin-top:18px">Because we also trade, we can market our own production and understand the real value of every barrel and every molecule.</p>
+      </div>
+      <div class="aside-box rv rv-d2">
+        <h4>Target criteria</h4>
+        <div class="row"><span>Geography</span><span>US onshore basins</span></div>
+        <div class="row"><span>Asset profile</span><span>PDP-weighted, low decline</span></div>
+        <div class="row"><span>Commodity</span><span>Oil-weighted, with associated gas</span></div>
+        <div class="row"><span>Interest</span><span>Operated working interest</span></div>
+        <div class="row"><span>Upside</span><span>Behind-pipe &amp; infill potential</span></div>
+        <div class="row"><span>Approach</span><span>Bolt-ons around core positions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Value creation</span><h2 class="h2">Four levers</h2></div></div>
+      <div class="grid g4">
+        <div class="card rv"><span class="num">01</span><h3>Disciplined entry</h3><p>We price on PDP cash flow and treat development upside as optionality, not as the basis for the deal.</p></div>
+        <div class="card rv rv-d1"><span class="num">02</span><h3>Operational uplift</h3><p>We reduce lease operating costs, restore shut-in wells and optimise artificial lift.</p></div>
+        <div class="card rv rv-d2"><span class="num">03</span><h3>Measured development</h3><p>We drill infill locations and recompletions where returns clear our hurdle rates.</p></div>
+        <div class="card rv rv-d3"><span class="num">04</span><h3>Integrated marketing</h3><p>Our trading desk markets the production to capture the best available netback.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">Current transaction</span>
+        <h2 class="h2" style="margin:18px 0 18px">BASA <em>acquisition</em></h2>
+        <p class="lead">Elvins is working toward its first upstream acquisition. Until we are cleared to publish, we share transaction-specific figures and materials only with qualified parties under NDA.</p>
+        <div class="tracker">
+          <div class="done">Origination</div>
+          <div class="done">Terms agreed</div>
+          <div class="now">Due diligence</div>
+          <div>Financing</div>
+          <div>Close</div>
+        </div>
+        <div style="margin-top:34px"><a href="#/investors" class="btn btn--ghost">Request data room access <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="locked rv rv-d2">
+        <div class="locked__map">
+          <svg viewBox="0 0 600 380" id="opsMap" preserveAspectRatio="xMidYMid slice"></svg>
+        </div>
+        <div class="locked__veil">
+          <div class="lock"><svg width="22" height="22"><use href="#i-lock"/></svg></div>
+          <span class="pill">OPERATIONS · AVAILABLE AT CLOSE</span>
+          <h4 style="margin-top:14px">Field map &amp; production data</h4>
+          <p>After the BASA transaction closes, this section will show the field map, dated production and acreage figures, and a summary of the development programme.</p>
+        </div>
+        <div class="kv" style="position:relative;background:#0d0c09">
+          <div><small>NET ACRES</small><b>—</b></div>
+          <div><small>PRODUCTION (BOE/D)</small><b>—</b></div>
+          <div><small>PRODUCING WELLS</small><b>—</b></div>
+          <div><small>AS OF</small><b>TBC</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     LEADERSHIP
+     ===================================================== -->
+<section class="page" data-page="leadership">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Leadership</div>
+      <h1 class="h1">Meet our <em>team.</em></h1>
+      <p class="lead">A founder-led team that combines decades of trading relationships with the operational and financial discipline needed to buy and grow producing assets.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="team">
+        <article class="person rv">
+          <div class="avatar"><span>HE</span></div>
+          <div>
+            <span class="role">Founder · CEO &amp; President</span>
+            <h3>Mr Harry L. Elvins</h3>
+            <p>Harry founded Elvins Oil LLC in 1989 after a business trip to Dubai. He previously worked as a senior Transportation Representative at Gulf Oil Canada. Over more than three decades he has built the company's relationships with major oil companies and international airlines.</p>
+            <div class="contact">
+              <a href="tel:+14169492115"><svg><use href="#i-phone"/></svg>+1 416 949 2115</a>
+              <a href="mailto:h.elvins@elvinsoilllc.com"><svg><use href="#i-mail"/></svg>h.elvins@elvinsoilllc.com</a>
+            </div>
+          </div>
+        </article>
+        <article class="person rv rv-d1">
+          <div class="avatar"><span>AK</span></div>
+          <div>
+            <span class="role">Co-Owner · CEO</span>
+            <h3>Ms Aya Kilman</h3>
+            <p>Aya is co-owner and CEO. She leads corporate strategy and the company's expansion into US upstream assets, alongside the founder.</p>
+            <div class="contact">
+              <a href="#/investors"><svg><use href="#i-mail"/></svg>Contact via Investor Relations</a>
+            </div>
+          </div>
+        </article>
+        <article class="person rv">
+          <div class="avatar"><span>RE</span></div>
+          <div>
+            <span class="role">Vice President of Operations</span>
+            <h3>Mr Ryan Elvins</h3>
+            <p>Ryan oversees trade execution, logistics and day-to-day operations. He will lead field operations and the development programme for assets the company acquires.</p>
+            <div class="contact">
+              <a href="tel:+16473270214"><svg><use href="#i-phone"/></svg>+1 647 327 0214</a>
+            </div>
+          </div>
+        </article>
+        <article class="person rv rv-d1">
+          <div class="avatar"><span>HR</span></div>
+          <div>
+            <span class="role">Vice President of Finance</span>
+            <h3>Mr Husein Ramadan</h3>
+            <p>Husein leads finance, capital structuring and investor relations, including acquisition financing, lender relationships and trade finance.</p>
+            <div class="contact">
+              <a href="tel:+447753446477"><svg><use href="#i-phone"/></svg>+44 7753 446477</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap">
+      <div class="band rv">
+        <span class="eyebrow">Get in touch</span>
+        <h2 class="h2">Speak directly with <em>our leadership.</em></h2>
+        <p>Investor enquiries go to Investor Relations. Trade enquiries go straight to the trading desk.</p>
+        <div class="row"><a href="#/investors" class="btn btn--gold">Contact Investor Relations <svg><use href="#i-arrow"/></svg></a><a href="#/trade" class="btn btn--ghost">Submit a Trade Enquiry</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     INVESTORS
+     ===================================================== -->
+<section class="page" data-page="investors">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Investors</div>
+      <span class="eyebrow" style="margin-top:20px">Investors · Lenders · Strategic partners</span>
+      <h1 class="h1">Invest in <em>producing</em> American energy.</h1>
+      <p class="lead">Elvins combines 35 years of trading with a disciplined plan to acquire and develop producing US oil and gas assets. Here is how you can take part.</p>
+      <div class="phero__cta"><a href="#inv-form" class="btn btn--gold js-scroll">Contact Investor Relations <svg><use href="#i-arrow"/></svg></a><a href="#inv-deck" class="btn btn--ghost js-scroll">Company presentation</a></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Why Elvins</span><h2 class="h2">The investment case</h2></div></div>
+      <div class="grid g3">
+        <div class="card rv"><div class="ico"><svg><use href="#i-barrel"/></svg></div><h3>Cash flow first</h3><p>We target assets weighted toward producing wells, with predictable cash flow from day one rather than a reliance on drilling success.</p></div>
+        <div class="card rv rv-d1"><div class="ico"><svg><use href="#i-ship"/></svg></div><h3>Integrated route to market</h3><p>Our own trading desk markets the production, drawing on long-standing relationships with buyers.</p></div>
+        <div class="card rv rv-d2"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Founder-led alignment</h3><p>The owners lead the business and invest alongside partners, with a 35-year record of due diligence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Opportunities</span><h2 class="h2">Ways to <em>participate</em></h2><p class="lead">Each opportunity is structured individually with qualified investors. Indicative terms are shared once an NDA is in place.</p></div></div>
+      <div class="grid g2">
+        <div class="card rv"><span class="num">OPPORTUNITY 01</span><h3>Acquisition co-investment</h3><p>Invest alongside Elvins in specific producing-asset acquisitions, starting with the BASA transaction.</p>
+          <ul><li>Equity participation by transaction</li><li>Backed by PDP cash flow</li><li>Full data room access under NDA</li></ul></div>
+        <div class="card rv rv-d1"><span class="num">OPPORTUNITY 02</span><h3>Acquisition &amp; development lending</h3><p>Senior or mezzanine financing for acquisitions and the development programme, secured against producing reserves.</p>
+          <ul><li>Reserve-based lending structures</li><li>Secured against proved reserves</li><li>Regular reporting to lenders</li></ul></div>
+        <div class="card rv"><span class="num">OPPORTUNITY 03</span><h3>Structured trade finance</h3><p>Short-tenor financing of physical crude, gas and jet fuel cargoes, secured against the product and its receivables.</p>
+          <ul><li>Self-liquidating, cargo-backed</li><li>Short tenors</li><li>Independent inspection &amp; collateral management</li></ul></div>
+        <div class="card rv rv-d1"><span class="num">OPPORTUNITY 04</span><h3>Strategic partnerships</h3><p>Joint ventures with operators, mineral owners and industry partners on acquisitions, operations or offtake.</p>
+          <ul><li>Joint ventures &amp; farm-ins</li><li>Offtake &amp; marketing agreements</li><li>Asset sales to Elvins</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center"><div style="margin:0 auto"><span class="eyebrow">Investor process</span><h2 class="h2">From introduction to <em>close</em></h2></div></div>
+      <div class="steps steps--5 rv">
+        <div class="step"><div class="step__dot">1</div><h4>Introduction</h4><p>Submit an enquiry and meet our leadership team.</p></div>
+        <div class="step"><div class="step__dot">2</div><h4>Presentation</h4><p>Receive the approved company presentation.</p></div>
+        <div class="step"><div class="step__dot"><svg width="20" height="20"><use href="#i-lock"/></svg></div><h4>NDA</h4><p>Sign a non-disclosure agreement to receive transaction-specific information.</p></div>
+        <div class="step"><div class="step__dot">4</div><h4>Data room</h4><p>Review reserves, production and financials in a secure virtual data room.</p></div>
+        <div class="step"><div class="step__dot">5</div><h4>Commitment</h4><p>Agree terms and documentation, then close.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Leadership</span><h2 class="h2">Who you'll be <em>working with</em></h2></div><a href="#/leadership" class="btn btn--ghost">Full profiles <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="grid g4">
+        <a href="#/leadership" class="card rv"><span class="num">FOUNDER · CEO &amp; PRESIDENT</span><h3>Harry L. Elvins</h3><p>Founded the company in 1989. Formerly of Gulf Oil Canada.</p></a>
+        <a href="#/leadership" class="card rv rv-d1"><span class="num">CO-OWNER · CEO</span><h3>Aya Kilman</h3><p>Leads strategy and the US upstream expansion.</p></a>
+        <a href="#/leadership" class="card rv rv-d2"><span class="num">VP OPERATIONS</span><h3>Ryan Elvins</h3><p>Leads operations, trade execution and the field development programme.</p></a>
+        <a href="#/leadership" class="card rv rv-d3"><span class="num">VP FINANCE</span><h3>Husein Ramadan</h3><p>Leads finance, capital structuring and investor relations.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="inv-form">
+    <div class="wrap split" style="align-items:flex-start">
+      <div>
+        <div class="rv">
+          <span class="eyebrow">Investor Relations</span>
+          <h2 class="h2" style="margin:18px 0 18px">Start a <em>conversation</em></h2>
+          <p class="lead">Tell us about yourself and what interests you. A member of our leadership team will reply, normally within two business days.</p>
+        </div>
+        <div class="doc rv" id="inv-deck" style="margin-top:34px">
+          <div class="doc__thumb"><b>ELVINS OIL<br>Corporate<br>Presentation</b><div><i></i><i style="width:70%"></i><i style="width:50%"></i></div></div>
+          <div>
+            <span class="pill">APPROVED · 2026</span>
+            <h4 style="margin-top:10px">Company presentation</h4>
+            <p>Our strategy, leadership, target criteria and investor process. Available on request to qualified investors.</p>
+            <a href="#inv-form" class="btn btn--ghost btn--sm js-request-deck">Request presentation <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="aside-box rv" style="margin-top:22px">
+          <h4>Investor Relations contacts</h4>
+          <div class="row"><span>Vice President of Finance</span><span>Husein Ramadan</span></div>
+          <div class="row"><span>Telephone</span><a href="tel:+447753446477">+44 7753 446477</a></div>
+          <div class="row"><span>Email</span><a href="mailto:investors@elvinsoilllc.com">investors@elvinsoilllc.com</a></div>
+          <div class="row"><span>Head office</span><span>Toronto, Canada</span></div>
+        </div>
+        <div class="aside-box rv">
+          <h4><svg width="20" height="20" style="display:inline;vertical-align:-3px;color:var(--gold)"><use href="#i-lock"/></svg> Confidential materials</h4>
+          <p>We share BASA-specific figures, reserve reports and transaction documents only through a secure data room after an NDA is signed, and do not publish them until cleared.</p>
+        </div>
+      </div>
+
+      <form class="form rv rv-d2" id="invForm" novalidate data-route="investors@elvinsoilllc.com" data-kind="Investor Relations">
+        <div class="form__route"><svg width="16" height="16"><use href="#i-mail"/></svg>Sent to: <b>Investor Relations inbox</b></div>
+        <div class="fgrid">
+          <div class="field full"><label>I am enquiring as <i>*</i></label>
+            <div class="checks" data-group="role" data-required>
+              <label><input type="radio" name="role" value="Investor"><span>Investor</span></label>
+              <label><input type="radio" name="role" value="Lender"><span>Lender</span></label>
+              <label><input type="radio" name="role" value="Strategic partner"><span>Strategic partner</span></label>
+              <label><input type="radio" name="role" value="Asset seller"><span>Asset seller</span></label>
+              <label><input type="radio" name="role" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Full name <i>*</i></label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label>Organisation</label><input name="org" autocomplete="organization"></div>
+          <div class="field"><label>Email <i>*</i></label><input name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label>Telephone</label><input name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label>Country <i>*</i></label><input name="country" required autocomplete="country-name"></div>
+          <div class="field"><label>Indicative allocation</label>
+            <select name="ticket"><option value="">Prefer not to say</option><option>Under US$1m</option><option>US$1m – 5m</option><option>US$5m – 25m</option><option>US$25m+</option></select></div>
+          <div class="field full"><label>Areas of interest</label>
+            <div class="checks">
+              <label><input type="checkbox" name="interest" value="Co-investment"><span>Acquisition co-investment</span></label>
+              <label><input type="checkbox" name="interest" value="Lending"><span>Lending</span></label>
+              <label><input type="checkbox" name="interest" value="Trade finance"><span>Trade finance</span></label>
+              <label><input type="checkbox" name="interest" value="Partnership"><span>Strategic partnership</span></label>
+            </div>
+          </div>
+          <div class="field full"><label>Message</label><textarea name="message" placeholder="Tell us about your mandate, timeline or questions."></textarea></div>
+          <div class="field full">
+            <label class="consent"><input type="checkbox" name="deck" id="deckChk"> Please send me the approved company presentation.</label>
+            <label class="consent" style="margin-top:10px"><input type="checkbox" name="nda"> I would like to discuss an NDA and data room access.</label>
+          </div>
+        </div>
+        <div class="form__foot">
+          <label class="consent" style="max-width:360px"><input type="checkbox" name="consent" required> I agree that Elvins Oil LLC may contact me about this enquiry. <i style="color:var(--gold);font-style:normal">*</i></label>
+          <button class="btn btn--gold" type="submit">Contact Investor Relations <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="form__ok">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Thank you</h3>
+          <p>Your enquiry has gone to our Investor Relations team. A member of the leadership team will be in touch shortly.</p>
+          <div class="ref"></div>
+          <button type="button" class="btn btn--ghost btn--sm js-reset" style="margin-top:22px">Send another enquiry</button>
+        </div>
+      </form>
+    </div>
+    <div class="wrap"><p class="disc">This website is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security or investment product in any jurisdiction. Any investment will be made only through definitive documentation provided to qualified investors. Forward-looking statements about acquisitions, production and development plans involve risks and uncertainties, and actual results may differ materially.</p></div>
+  </section>
+</section>
+
+<!-- =====================================================
+     TRADE ENQUIRIES
+     ===================================================== -->
+<section class="page" data-page="trade">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Trade Enquiries</div>
+      <span class="eyebrow" style="margin-top:20px">Buyers · Sellers · Commercial partners</span>
+      <h1 class="h1">Let's discuss <em>your trade.</em></h1>
+      <p class="lead">Crude oil, natural gas or jet fuel, buying or selling. Send us the details and our trading desk will reply directly.</p>
+      <div class="phero__cta"><a href="#trade-form" class="btn btn--gold js-scroll">Submit a Trade Enquiry <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <section class="sec" id="trade-form">
+    <div class="wrap split split--form">
+      <form class="form rv" id="tradeForm" novalidate data-route="trading@elvinsoilllc.com" data-kind="Trading Desk">
+        <div class="form__route"><svg width="16" height="16"><use href="#i-mail"/></svg>Sent to: <b>Trading Desk inbox</b></div>
+        <div class="fgrid">
+          <div class="field full"><label>I want to <i>*</i></label>
+            <div class="toggle" data-group="side" data-required>
+              <label><input type="radio" name="side" value="Buy"><span>Buy</span></label>
+              <label><input type="radio" name="side" value="Sell"><span>Sell</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Product <i>*</i></label>
+            <select name="product" required id="prodSel">
+              <option value="">Select a product</option>
+              <optgroup label="Crude oil"><option>Crude oil: light sweet</option><option>Crude oil: medium / heavy sour</option></optgroup>
+              <optgroup label="Natural gas"><option>Natural gas: pipeline</option><option>LNG</option></optgroup>
+              <optgroup label="Jet fuel"><option>Jet A-1</option><option>Jet A</option></optgroup>
+              <option>Other refined product</option>
+            </select></div>
+          <div class="field"><label>Specification / grade</label><input name="spec" id="specIn" placeholder="e.g. API 38–42°, S ≤ 0.5%"></div>
+          <div class="field"><label>Estimated volume <i>*</i></label>
+            <div style="display:grid;grid-template-columns:1fr 120px;gap:8px">
+              <input name="volume" required inputmode="decimal" placeholder="e.g. 500,000">
+              <select name="unit" id="unitSel"><option>bbl</option><option>MT</option><option>MMBtu</option><option>m³</option><option>US gal</option></select>
+            </div></div>
+          <div class="field"><label>Contract type</label>
+            <select name="contract"><option>Spot (single lift)</option><option>Term: monthly</option><option>Term: 6 months</option><option>Term: 12 months+</option></select></div>
+          <div class="field"><label>Delivery location / port <i>*</i></label><input name="location" required placeholder="e.g. Houston, Rotterdam, Fujairah"></div>
+          <div class="field"><label>Delivery terms</label>
+            <select name="incoterm"><option>FOB</option><option>CIF</option><option>CFR</option><option>DAP</option><option>DES / Ex-tank</option><option>Into-plane</option><option>To be discussed</option></select></div>
+          <div class="field"><label>Timeframe <i>*</i></label>
+            <select name="timeframe" required><option value="">Select</option><option>Immediate (within 30 days)</option><option>1–3 months</option><option>3–6 months</option><option>6+ months</option></select></div>
+          <div class="field"><label>Pricing basis</label>
+            <select name="pricing"><option>Benchmark-linked (Brent / WTI / Dubai)</option><option>Henry Hub-linked</option><option>Platts / Argus assessment</option><option>Fixed price</option><option>To be discussed</option></select></div>
+          <div class="field full" style="border-top:1px solid var(--line-2);padding-top:18px;margin-top:4px"><label style="color:var(--gold)">Your details</label></div>
+          <div class="field"><label>Full name <i>*</i></label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label>Company <i>*</i></label><input name="company" required autocomplete="organization"></div>
+          <div class="field"><label>Email <i>*</i></label><input name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label>Telephone</label><input name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field full"><label>Additional notes</label><textarea name="notes" placeholder="Inspection requirements, payment instrument, vessel details, etc."></textarea></div>
+        </div>
+        <div class="form__foot">
+          <label class="consent" style="max-width:380px"><input type="checkbox" name="consent" required> I confirm the details are accurate and agree to KYC checks. <i style="color:var(--gold);font-style:normal">*</i></label>
+          <button class="btn btn--gold" type="submit">Submit a Trade Enquiry <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="form__ok">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Enquiry received</h3>
+          <p>Your trade enquiry has gone to the Elvins trading desk. We will reply to discuss terms and next steps.</p>
+          <div class="ref"></div>
+          <button type="button" class="btn btn--ghost btn--sm js-reset" style="margin-top:22px">Submit another enquiry</button>
+        </div>
+      </form>
+
+      <aside>
+        <div class="aside-box rv rv-d1">
+          <h4>What happens next</h4>
+          <div class="row"><span>1. Review</span><span>Trading desk assesses fit</span></div>
+          <div class="row"><span>2. KYC</span><span>Compliance documents exchanged</span></div>
+          <div class="row"><span>3. Terms</span><span>Indicative offer &amp; pricing basis</span></div>
+          <div class="row"><span>4. Contract</span><span>Signature &amp; inspection</span></div>
+        </div>
+        <div class="aside-box rv rv-d2">
+          <h4>Trading desk</h4>
+          <div class="row"><span>Operations</span><span>Ryan Elvins</span></div>
+          <div class="row"><span>Direct</span><a href="tel:+16473270214">+1 647 327 0214</a></div>
+          <div class="row"><span>Email</span><a href="mailto:trading@elvinsoilllc.com">trading@elvinsoilllc.com</a></div>
+          <div class="row"><span>Head office</span><a href="tel:+14169492115">+1 416 949 2115</a></div>
+        </div>
+        <div class="aside-box rv rv-d3" style="border-color:var(--line)">
+          <h4><svg width="20" height="20" style="display:inline;vertical-align:-3px;color:var(--gold)"><use href="#i-shield"/></svg> Fraud notice</h4>
+          <p>Elvins Oil LLC never asks for upfront fees to release product or documents. Please confirm any approach in our name by calling our head office.</p>
+        </div>
+        <div class="aside-box rv">
+          <h4>Postal address</h4>
+          <p>Elvins Oil LLC<br>PO Box 85021, 25 The West Mall<br>Toronto, Ontario, Canada M9C 5N4</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     OILFIELD SERVICES
+     ===================================================== -->
+<section class="page" data-page="services">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Oilfield Services</div>
+      <span class="eyebrow" style="margin-top:20px">For operators &amp; asset owners</span>
+      <h1 class="h1">Oilfield Services &amp; <em>Contract Operations</em></h1>
+      <p class="lead">Elvins Oil LLC welcomes enquiries from oil and gas operators and asset owners seeking a contractor for hydraulic fracturing, refracturing, re-drilling and well redevelopment. We consider projects of any size, from single-well assignments to multi-well and field-wide programmes.</p>
+      <div class="phero__cta"><a href="#svc-form" class="btn btn--gold js-scroll">Discuss an Operations Contract <svg><use href="#i-arrow"/></svg></a><a href="#svc-scope" class="btn btn--ghost js-scroll">Projects we consider</a></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="scale rv">
+      <div class="scale__item"><span class="scale__n">1</span><b>Single-well assignments</b><small>Targeted interventions on one well</small></div>
+      <div class="scale__bar"><i></i></div>
+      <div class="scale__item"><span class="scale__n">2+</span><b>Multi-well programmes</b><small>Campaigns across a lease or pad</small></div>
+      <div class="scale__bar"><i></i></div>
+      <div class="scale__item"><span class="scale__n"><svg width="22" height="22"><use href="#i-layers"/></svg></span><b>Field-wide redevelopment</b><small>Full field programmes</small></div>
+    </div>
+  </div>
+
+  <section class="sec" id="svc-scope">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Projects we consider</span><h2 class="h2">Contract <em>operations</em></h2></div><a href="#svc-form" class="btn btn--ghost js-scroll">Discuss an Operations Contract <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="grid g3 svc">
+        <div class="card rv"><span class="num">01</span><div class="ico"><svg><use href="#i-frac"/></svg></div><h3>Hydraulic fracturing &amp; refracturing</h3><p>Fracturing and refracturing programmes to stimulate new completions and restore productivity in existing wells.</p></div>
+        <div class="card rv rv-d1"><span class="num">02</span><div class="ico"><svg><use href="#i-drill"/></svg></div><h3>Re-drilling, sidetracking &amp; deepening</h3><p>Re-drilling, sidetracking and deepening existing wells to reach bypassed or deeper reserves.</p></div>
+        <div class="card rv rv-d2"><span class="num">03</span><div class="ico"><svg><use href="#i-cog"/></svg></div><h3>Workovers &amp; recompletions</h3><p>Well workovers, recompletions and production optimisation to raise output and extend well life.</p></div>
+        <div class="card rv"><span class="num">04</span><div class="ico"><svg><use href="#i-power"/></svg></div><h3>Shut-in well reactivation</h3><p>Assessing and reactivating shut-in wells to bring idle production back online.</p></div>
+        <div class="card rv rv-d1"><span class="num">05</span><div class="ico"><svg><use href="#i-layers"/></svg></div><h3>Field redevelopment</h3><p>Field redevelopment and multi-well operations programmes planned and delivered as one campaign.</p></div>
+        <a href="#svc-form" class="card card--cta rv rv-d2 js-scroll"><span class="num">YOUR PROJECT</span><h3>Have a project in mind?</h3><p>Tell us the field location, type of work, number of wells and target start date.</p><span class="more">Discuss an Operations Contract <svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center"><div style="margin:0 auto"><span class="eyebrow">How we engage</span><h2 class="h2">Scoped with you, <em>delivered</em> to plan</h2><p class="lead" style="margin:18px auto 0">For each project, we agree the scope, technical requirements, schedule and commercial terms with the client before deciding how the work will be delivered.</p></div></div>
+      <div class="steps steps--5 rv">
+        <div class="step"><div class="step__dot">1</div><h4>Enquiry</h4><p>You share the field location, type of work, number of wells and target start date.</p></div>
+        <div class="step"><div class="step__dot">2</div><h4>Scope</h4><p>We review well data and objectives with your team.</p></div>
+        <div class="step"><div class="step__dot">3</div><h4>Technical</h4><p>We confirm the technical requirements, resources and schedule.</p></div>
+        <div class="step"><div class="step__dot">4</div><h4>Commercial</h4><p>We agree commercial terms and the contract.</p></div>
+        <div class="step"><div class="step__dot">5</div><h4>Execution</h4><p>We mobilise, deliver and report against the agreed programme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="svc-form">
+    <div class="wrap split split--form">
+      <form class="form rv" id="svcForm" novalidate data-route="operations@elvinsoilllc.com" data-kind="Operations" data-ref="OP">
+        <div class="form__route"><svg width="16" height="16"><use href="#i-mail"/></svg>Sent to: <b>Operations inbox</b></div>
+        <div class="fgrid">
+          <div class="field full"><label>Type of work <i>*</i> <span style="color:var(--dim);letter-spacing:0">(select all that apply)</span></label>
+            <div class="checks" data-required>
+              <label><input type="checkbox" name="work" value="Hydraulic fracturing"><span>Hydraulic fracturing</span></label>
+              <label><input type="checkbox" name="work" value="Refracturing"><span>Refracturing</span></label>
+              <label><input type="checkbox" name="work" value="Re-drilling / sidetrack / deepening"><span>Re-drilling / sidetrack / deepening</span></label>
+              <label><input type="checkbox" name="work" value="Workover / recompletion"><span>Workover / recompletion</span></label>
+              <label><input type="checkbox" name="work" value="Shut-in reactivation"><span>Shut-in reactivation</span></label>
+              <label><input type="checkbox" name="work" value="Field redevelopment"><span>Field redevelopment</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Field location <i>*</i></label><input name="location" required placeholder="Field, county / state, basin"></div>
+          <div class="field"><label>Number of wells <i>*</i></label>
+            <select name="wells" required><option value="">Select</option><option>1 well</option><option>2–5 wells</option><option>6–20 wells</option><option>21–50 wells</option><option>50+ wells / field-wide</option></select></div>
+          <div class="field"><label>Target start date <i>*</i></label><input name="start" type="month" required></div>
+          <div class="field"><label>Well type</label>
+            <select name="welltype"><option>Not specified</option><option>Vertical</option><option>Horizontal</option><option>Mixed</option></select></div>
+          <div class="field full"><label>Brief scope <i>*</i></label><textarea name="scope" required placeholder="Objectives, current well status, formation and depth, and any known constraints."></textarea><div class="hint">A short overview is enough to start a commercial discussion. We can exchange detailed well data later.</div></div>
+          <div class="field full" style="border-top:1px solid var(--line-2);padding-top:18px;margin-top:4px"><label style="color:var(--gold)">Your details</label></div>
+          <div class="field"><label>Full name <i>*</i></label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label>Operator / company <i>*</i></label><input name="company" required autocomplete="organization"></div>
+          <div class="field"><label>Email <i>*</i></label><input name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label>Telephone</label><input name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="form__foot">
+          <label class="consent" style="max-width:380px"><input type="checkbox" name="consent" required> I agree that Elvins Oil LLC may contact me about this project. <i style="color:var(--gold);font-style:normal">*</i></label>
+          <button class="btn btn--gold" type="submit">Discuss an Operations Contract <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="form__ok">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Project enquiry received</h3>
+          <p>Your enquiry has gone to our operations team. We will get in touch to discuss scope, schedule and commercial terms.</p>
+          <div class="ref"></div>
+          <button type="button" class="btn btn--ghost btn--sm js-reset" style="margin-top:22px">Submit another project</button>
+        </div>
+      </form>
+      <aside>
+        <div class="aside-box rv rv-d1">
+          <h4>Operations contact</h4>
+          <div class="row"><span>Vice President of Operations</span><span>Ryan Elvins</span></div>
+          <div class="row"><span>Direct</span><a href="tel:+16473270214">+1 647 327 0214</a></div>
+          <div class="row"><span>Email</span><a href="mailto:operations@elvinsoilllc.com">operations@elvinsoilllc.com</a></div>
+        </div>
+        <div class="aside-box rv rv-d2">
+          <h4>What we need to start</h4>
+          <div class="row"><span>Field location</span><span>Basin, county / state</span></div>
+          <div class="row"><span>Type of work</span><span>Frac, re-drill, workover…</span></div>
+          <div class="row"><span>Number of wells</span><span>Single to field-wide</span></div>
+          <div class="row"><span>Target start</span><span>Month / year</span></div>
+          <div class="row"><span>Brief scope</span><span>Objectives &amp; status</span></div>
+        </div>
+        <div class="aside-box rv rv-d3">
+          <h4>Also exploring a deal?</h4>
+          <p>If you are considering a sale, joint venture or farm-in rather than a service contract, see <a href="#/ventures" style="color:var(--gold)">Acquisitions &amp; Joint Ventures</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     ACQUISITIONS & JOINT VENTURES
+     ===================================================== -->
+<section class="page" data-page="ventures">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Acquisitions &amp; Joint Ventures</div>
+      <span class="eyebrow" style="margin-top:20px">Asset owners · Operators · Strategic partners</span>
+      <h1 class="h1">Discuss an acquisition, joint venture or <em>new project</em> with Elvins</h1>
+      <p class="lead">Elvins Oil LLC welcomes confidential discussions with asset owners, operators and strategic partners. We are interested in acquiring producing oil and gas assets, partnering on existing operations and exploring new ventures where we can work together to develop an opportunity.</p>
+      <div class="phero__cta"><a href="#jv-form" class="btn btn--gold js-scroll">Submit an Opportunity <svg><use href="#i-arrow"/></svg></a><a href="#/acquisition" class="btn btn--ghost">Our acquisition strategy</a></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">We welcome proposals involving</span><h2 class="h2">Four ways to <em>work together</em></h2></div><span class="pill"><svg width="12" height="12"><use href="#i-lock"/></svg> CONFIDENTIAL DISCUSSIONS</span></div>
+      <div class="grid g2">
+        <div class="card rv"><span class="num">01 · ACQUISITIONS</span><div class="ico"><svg><use href="#i-target"/></svg></div><h3>Asset &amp; company acquisitions</h3><p>Acquisitions of producing fields, leases, wells or portfolios, or of the companies that own them.</p>
+          <ul><li>Producing fields &amp; leases</li><li>Individual wells &amp; well packages</li><li>Portfolios &amp; corporate transactions</li></ul></div>
+        <div class="card rv rv-d1"><span class="num">02 · JOINT VENTURES</span><div class="ico"><svg><use href="#i-hand"/></svg></div><h3>Joint ventures &amp; farm-ins</h3><p>Developing oil and gas assets alongside the existing owners and operators.</p>
+          <ul><li>Joint ventures with operators</li><li>Farm-ins &amp; farm-outs</li><li>Shared development programmes</li></ul></div>
+        <div class="card rv"><span class="num">03 · PRODUCTION IMPROVEMENT</span><div class="ico"><svg><use href="#i-chart"/></svg></div><h3>Production improvement projects</h3><p>Projects that unlock more value from existing assets.</p>
+          <ul><li>Well reactivation</li><li>Workovers</li><li>Infrastructure upgrades</li></ul></div>
+        <div class="card rv rv-d1"><span class="num">04 · NEW VENTURES</span><div class="ico"><svg><use href="#i-globe"/></svg></div><h3>New ventures &amp; strategic partnerships</h3><p>New ventures and strategic partnerships in energy trading, logistics and related infrastructure.</p>
+          <ul><li>Energy trading ventures</li><li>Logistics &amp; storage</li><li>Related infrastructure</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="sec-head rv" style="justify-content:center;text-align:center"><div style="margin:0 auto"><span class="eyebrow">How it works</span><h2 class="h2">From first conversation <em>to agreement</em></h2></div></div>
+      <div class="steps steps--5 rv">
+        <div class="step"><div class="step__dot">1</div><h4>Overview</h4><p>Send a brief overview of the opportunity.</p></div>
+        <div class="step"><div class="step__dot">2</div><h4>Conversation</h4><p>A first confidential call with our leadership team.</p></div>
+        <div class="step"><div class="step__dot"><svg width="20" height="20"><use href="#i-lock"/></svg></div><h4>NDA</h4><p>Sign a mutual NDA before any detailed information is shared.</p></div>
+        <div class="step"><div class="step__dot">4</div><h4>Evaluation</h4><p>Review the financial, technical and ownership documents privately.</p></div>
+        <div class="step"><div class="step__dot">5</div><h4>Agreement</h4><p>Agree the structure and terms, then close.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="jv-form">
+    <div class="wrap split split--form">
+      <form class="form rv" id="jvForm" novalidate data-route="ventures@elvinsoilllc.com" data-kind="Acquisitions & JV" data-ref="JV">
+        <div class="form__route"><svg width="16" height="16"><use href="#i-mail"/></svg>Sent to: <b>Acquisitions &amp; JV inbox</b>&nbsp;· confidential</div>
+        <div class="fgrid">
+          <div class="field full"><label>Type of opportunity <i>*</i></label>
+            <div class="checks" data-required>
+              <label><input type="radio" name="type" value="Asset / company acquisition"><span>Asset / company acquisition</span></label>
+              <label><input type="radio" name="type" value="Joint venture / farm-in"><span>Joint venture / farm-in</span></label>
+              <label><input type="radio" name="type" value="Production improvement project"><span>Production improvement project</span></label>
+              <label><input type="radio" name="type" value="New venture / strategic partnership"><span>New venture / partnership</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Location <i>*</i></label><input name="location" required placeholder="Country, state / province, basin"></div>
+          <div class="field"><label>Current project stage <i>*</i></label>
+            <select name="stage" required><option value="">Select</option><option>Producing</option><option>Shut-in / non-producing</option><option>Development / permitted, undrilled</option><option>Exploration / early stage</option><option>Operating business</option><option>Concept / proposal</option></select></div>
+          <div class="field"><label>Proposed deal structure <i>*</i></label>
+            <select name="structure" required><option value="">Select</option><option>Outright sale</option><option>Partial interest sale</option><option>Joint venture</option><option>Farm-in / farm-out</option><option>Royalty / ORRI</option><option>Strategic partnership</option><option>Open to discussion</option></select></div>
+          <div class="field"><label>Your role</label>
+            <select name="role"><option>Asset owner</option><option>Operator</option><option>Adviser / broker</option><option>Investor / partner</option><option>Other</option></select></div>
+          <div class="field full"><label>Brief overview <i>*</i></label><textarea name="overview" required placeholder="A short description for our first conversation: asset or project, current status and what you are looking for."></textarea><div class="hint"><svg width="12" height="12" style="display:inline;vertical-align:-1px"><use href="#i-lock"/></svg> Please don't attach confidential documents. We exchange detailed financial, technical and ownership documents privately once an NDA is in place.</div></div>
+          <div class="field full" style="border-top:1px solid var(--line-2);padding-top:18px;margin-top:4px"><label style="color:var(--gold)">Contact details</label></div>
+          <div class="field"><label>Full name <i>*</i></label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label>Company</label><input name="company" autocomplete="organization"></div>
+          <div class="field"><label>Email <i>*</i></label><input name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label>Telephone</label><input name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="form__foot">
+          <label class="consent" style="max-width:380px"><input type="checkbox" name="consent" required> I agree that Elvins Oil LLC may contact me about this opportunity. <i style="color:var(--gold);font-style:normal">*</i></label>
+          <button class="btn btn--gold" type="submit">Submit an Opportunity <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="form__ok">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="40" cy="40" r="34"/><path d="M26 41l10 10 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Opportunity received</h3>
+          <p>Thank you. Your overview has gone to our Acquisitions &amp; Joint Ventures team, who will be in touch to arrange a confidential first conversation.</p>
+          <div class="ref"></div>
+          <button type="button" class="btn btn--ghost btn--sm js-reset" style="margin-top:22px">Submit another opportunity</button>
+        </div>
+      </form>
+      <aside>
+        <div class="aside-box rv rv-d1" style="border-color:var(--line)">
+          <h4><svg width="20" height="20" style="display:inline;vertical-align:-3px;color:var(--gold)"><use href="#i-lock"/></svg> Confidentiality</h4>
+          <p>We treat every approach as confidential. Detailed financial, technical and ownership documents are exchanged only once a mutual NDA is in place.</p>
+        </div>
+        <div class="aside-box rv rv-d2">
+          <h4>Who you'll speak with</h4>
+          <div class="row"><span>Co-Owner · CEO</span><span>Aya Kilman</span></div>
+          <div class="row"><span>Founder · CEO &amp; President</span><a href="tel:+14169492115">Harry L. Elvins</a></div>
+          <div class="row"><span>VP Finance</span><a href="tel:+447753446477">Husein Ramadan</a></div>
+          <div class="row"><span>Email</span><a href="mailto:ventures@elvinsoilllc.com">ventures@elvinsoilllc.com</a></div>
+        </div>
+        <div class="aside-box rv rv-d3">
+          <h4>Need a contractor instead?</h4>
+          <p>For fracturing, re-drilling, workovers or field redevelopment under a service contract, see <a href="#/services" style="color:var(--gold)">Oilfield Services</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</section>
+
+<!-- =====================================================
+     MARKET & COMPANY UPDATES
+     ===================================================== -->
+<section class="page" data-page="updates">
+  <div class="phero"><div class="phero__grid"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Market &amp; Company Updates</div>
+      <h1 class="h1">Market &amp; company <em>updates.</em></h1>
+      <p class="lead">Live WTI, Brent and Henry Hub prices with source and date, plus Elvins market commentary, company announcements and approved project updates.</p>
+      <div class="phero__cta"><a href="#posts" class="btn btn--gold js-scroll">View Latest Updates <svg><use href="#i-arrow"/></svg></a><a href="#mkt" class="btn btn--ghost js-scroll">Energy monitor</a></div>
+    </div>
+  </div>
+
+  <section class="sec--tight" id="mkt">
+    <div class="wrap">
+      <div class="mkt rv">
+        <div class="mkt__top">
+          <h3>EOL ‹GO› ENERGY MONITOR</h3>
+          <div class="mkt__meta"><span class="live js-feed-status">CONNECTING</span><span id="mktClock">—</span><span>USD</span></div>
+        </div>
+        <div class="mkt__grid">
+          <div class="mkt__chart">
+            <div class="mkt__head">
+              <div>
+                <div class="mkt__name" id="mName">BRENT CRUDE · ICE · USD/bbl</div>
+                <div class="mkt__px" id="mPx">—</div>
+                <div class="mkt__chg" id="mChg">—</div>
+              </div>
+            </div>
+            <div class="bench-tabs" id="benchTabs"></div>
+            <div class="tvmain" id="tvMain"></div>
+            <div class="mkt__kpis" id="mKpis"></div>
+          </div>
+          <div class="mkt__side">
+            <div class="pane" style="padding:0">
+              <table class="board"><thead><tr><th>SYMBOL</th><th>LAST</th><th>24H</th><th>UPDATED</th></tr></thead><tbody id="board"></tbody></table>
+            </div>
+            <div class="pane">
+              <h5>KEY SPREADS</h5>
+              <div id="spreads"></div>
+            </div>
+            <div class="pane">
+              <h5>OTHER CRUDE BENCHMARKS</h5>
+              <div id="others"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mkt__src"><span>Prices: <a href="https://www.oilpriceapi.com" target="_blank" rel="noopener">OilPriceAPI</a> (ICE, NYMEX &amp; Platts benchmarks), refreshed every 15 minutes, with update times in UTC. Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> (spot reference).</span><span>Last fetched <span id="asOf">—</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Benchmarks explained</span><h2 class="h2">The prices that <em>move markets</em></h2></div></div>
+      <div class="grid g3">
+        <div class="bench rv"><span class="bench__k">WTI · NYMEX CL</span><h4>West Texas Intermediate</h4><p>The main US crude benchmark: a light, sweet grade priced for delivery at Cushing, Oklahoma. This is the price most relevant to US onshore production.</p>
+          <dl><dt>API</dt><dd>~39.6°</dd><dt>Sulphur</dt><dd>~0.24%</dd><dt>Hub</dt><dd>Cushing, OK</dd></dl></div>
+        <div class="bench rv rv-d1"><span class="bench__k">BRENT · ICE B</span><h4>Brent Crude</h4><p>The global seaborne benchmark, based on North Sea grades. Around two-thirds of the world's internationally traded crude is priced against it.</p>
+          <dl><dt>API</dt><dd>~38°</dd><dt>Sulphur</dt><dd>~0.37%</dd><dt>Basis</dt><dd>North Sea, FOB</dd></dl></div>
+        <div class="bench rv rv-d2"><span class="bench__k">HENRY HUB · NYMEX NG</span><h4>Henry Hub Natural Gas</h4><p>The North American gas benchmark, priced at the Louisiana pipeline hub. It is the reference for US gas production and LNG export contracts.</p>
+          <dl><dt>Unit</dt><dd>USD/MMBtu</dd><dt>Hub</dt><dd>Erath, Louisiana</dd><dt>Use</dt><dd>Pipeline &amp; LNG</dd></dl></div>
+      </div>
+      <div class="grid g4" style="margin-top:22px">
+        <div class="card rv"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3 style="font-size:21px">OPEC+ policy</h3><p>Production quotas and spare capacity set the tone for global supply.</p></div>
+        <div class="card rv rv-d1"><div class="ico"><svg><use href="#i-barrel"/></svg></div><h3 style="font-size:21px">US inventories</h3><p>Weekly EIA stock data at Cushing and on the Gulf Coast moves WTI.</p></div>
+        <div class="card rv rv-d2"><div class="ico"><svg><use href="#i-cog"/></svg></div><h3 style="font-size:21px">Rig activity</h3><p>Weekly rig counts signal the direction of future US production.</p></div>
+        <div class="card rv rv-d3"><div class="ico"><svg><use href="#i-plane"/></svg></div><h3 style="font-size:21px">Refining margins</h3><p>Crack spreads and jet fuel demand drive refined product prices.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="posts">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="eyebrow">Latest updates</span><h2 class="h2">Insights &amp; <em>announcements</em></h2></div>
+        <div class="chips" id="postFilter">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="market">Market Insights</button>
+          <button class="chip" data-f="company">Company News</button>
+          <button class="chip" data-f="project">Project Updates</button>
+        </div>
+      </div>
+      <div class="posts" id="postGrid"></div>
+
+      <div class="band rv" style="margin-top:80px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:50px">
+        <div>
+          <span class="eyebrow"><svg width="14" height="14" style="display:inline"><use href="#i-bell"/></svg> Email alerts</span>
+          <h3 class="h3" style="margin-top:14px">Get updates in your inbox</h3>
+          <p style="margin:10px 0 0">Market commentary, company news and approved project updates.</p>
+        </div>
+        <form class="js-alerts" style="display:flex;gap:10px;flex-wrap:wrap" novalidate>
+          <div class="field" style="margin:0"><input type="email" name="email" required placeholder="you@company.com" style="min-width:260px" aria-label="Email address"></div>
+          <button class="btn btn--gold" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <a href="#/" class="brand" aria-label="Elvins Oil LLC home"><span class="brand__txt"><strong>Elvins Oil LLC</strong></span><svg class="brand__orn" aria-hidden="true"><use href="#orn"/></svg></a>
+        <p class="muted" style="font-size:14px;margin-top:20px;max-width:340px">Trading crude oil, natural gas and jet fuel since 1989, and now acquiring and developing producing US assets.</p>
+      </div>
+      <div><h5>Company</h5><ul><li><a href="#/about">About</a></li><li><a href="#/trading">Trading &amp; Marketing</a></li><li><a href="#/services">Oilfield Services</a></li><li><a href="#/acquisition">Acquisition Strategy</a></li><li><a href="#/leadership">Leadership</a></li></ul></div>
+      <div><h5>Connect</h5><ul><li><a href="#/investors">Investors</a></li><li><a href="#/ventures">Acquisitions &amp; JV</a></li><li><a href="#/trade">Trade Enquiries</a></li><li><a href="#/updates">Market &amp; Updates</a></li></ul></div>
+      <div><h5>Head office</h5><address>Elvins Oil LLC<br>PO Box 85021, 25 The West Mall<br>Toronto, Ontario, Canada M9C 5N4<br><a href="tel:+14169492115" style="color:var(--gold)">+1 416 949 2115</a></address></div>
+    </div>
+    <div class="ftr__big">ELVINS OIL</div>
+    <div class="ftr__bottom"><span>© <span id="yr">2026</span> Elvins Oil LLC. All rights reserved.</span><span>Market data from OilPriceAPI &amp; TradingView, for information only. Not trading advice.</span></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ELVINS OIL LLC — site runtime
+   Router · price engine · charts · map · forms · motion
+   ========================================================= */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOLD = '#e8b03c', UP = '#3ecf8e', DOWN = '#ff5c5c';
+
+/* ---------- seeded RNG ---------- */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r){ let u = 0, v = 0; while(!u) u = r(); while(!v) v = r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+
+/* ---------- canvas helper ---------- */
+function fit(c){ const w = c.clientWidth, h = c.clientHeight; if(!w || !h) return null; if(c.width !== w*DPR || c.height !== h*DPR){ c.width = w*DPR; c.height = h*DPR; } const x = c.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0); return { x, w, h }; }
+
+/* =========================================================
+   LIVE PRICES
+   Prices: OilPriceAPI public endpoint (CORS-enabled, no key).
+   Charts: TradingView embeddable widgets.
+   No simulated values: if the feed is unreachable we show the
+   last cached prices (flagged) or a clear "unavailable" state.
+   ========================================================= */
+const FEED_URL = 'https://api.oilpriceapi.com/v1/demo/prices'; // swap for authenticated endpoint + key in production
+const CACHE_KEY = 'eol-live-px-v1';
+const TTL = 15 * 60 * 1000; // refresh every 15 minutes
+const SYMS = [
+  { id:'BRENT', code:'BRENT_CRUDE_USD',   name:'BRENT CRUDE',      ex:'ICE',      unit:'USD/bbl',   dp:2, tv:'OANDA:BCOUSD' },
+  { id:'WTI',   code:'WTI_USD',           name:'WTI CRUDE',        ex:'NYMEX',    unit:'USD/bbl',   dp:2, tv:'OANDA:WTICOUSD' },
+  { id:'HH',    code:'NATURAL_GAS_USD',   name:'HENRY HUB GAS',    ex:'NYMEX',    unit:'USD/MMBtu', dp:3, tv:'OANDA:NATGASUSD' },
+  { id:'DUBAI', code:'DUBAI_CRUDE_USD',   name:'DUBAI CRUDE',      ex:'PLATTS',   unit:'USD/bbl',   dp:2 },
+  { id:'WCS',   code:'WCS_CRUDE_USD',     name:'WCS HARDISTY',     ex:'NE2',      unit:'USD/bbl',   dp:2 },
+  { id:'OPEC',  code:'OPEC_BASKET_USD',   name:'OPEC BASKET',      ex:'OPEC',     unit:'USD/bbl',   dp:2 },
+  { id:'RBOB',  code:'GASOLINE_RBOB_USD', name:'RBOB GASOLINE',    ex:'NYMEX',    unit:'USD/gal',   dp:3 },
+  { id:'ULSD',  code:'HEATING_OIL_USD',   name:'ULSD NY HARBOR',   ex:'NYMEX',    unit:'USD/gal',   dp:3 },
+];
+const OTHER = [ ['OPEC_BASKET_USD','OPEC Reference Basket'], ['DUBAI_CRUDE_USD','Dubai'], ['AZERI_LIGHT_USD','Azeri Light'], ['URALS_CRUDE_USD','Urals'] ];
+const BY = Object.fromEntries(SYMS.map(s => [s.id, s]));
+SYMS.forEach(s => { s.px = null; s.pc = null; s.at = null; s.stale = true; });
+const feed = { state:'loading', fetched:0, raw:{} };
+
+const has = s => s && s.px != null && isFinite(s.px);
+const fmt = (s, v = s.px) => v == null ? '—' : v.toLocaleString('en-US', { minimumFractionDigits:s.dp, maximumFractionDigits:s.dp });
+const cls = v => v == null ? '' : v >= 0 ? 'up' : 'down';
+const arrow = v => v >= 0 ? '▲' : '▼';
+const pctTxt = s => s.pc == null ? '—' : `${arrow(s.pc)} ${Math.abs(s.pc).toFixed(2)}%`;
+const dateStr = d => d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+const timeStr = () => new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+const utc = d => d ? `${d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' })} · ${d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', timeZone:'UTC' })} UTC` : '—';
+const utcShort = d => { if(!d) return '—'; const sameDay = d.toISOString().slice(0,10) === new Date().toISOString().slice(0,10); return sameDay ? d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', timeZone:'UTC' }) + ' UTC' : d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', timeZone:'UTC' }); };
+
+async function loadPrices(force){
+  let cached = null; try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch(_){}
+  if(!force && cached && Date.now() - cached.t < TTL){ applyPrices(cached.d, cached.t, false); return; }
+  try {
+    const r = await fetch(FEED_URL, { cache:'no-store' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); const d = j && j.data && j.data.prices; if(!Array.isArray(d) || !d.length) throw new Error('empty');
+    const t = Date.now(); try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t, d })); } catch(_){}
+    applyPrices(d, t, false);
+  } catch(err){
+    console.warn('[prices] live feed unavailable:', err.message);
+    if(cached) applyPrices(cached.d, cached.t, true); else { feed.state = 'error'; renderPrices(); }
+  }
+}
+function applyPrices(list, t, stale){
+  const m = Object.fromEntries(list.map(p => [p.code, p]));
+  const flash = {};
+  SYMS.forEach(s => { const p = m[s.code]; const px = p ? +p.price : null; if(has(s) && px != null && px !== s.px) flash[s.id] = px - s.px; s.px = px; s.pc = p && p.change_24h != null ? +p.change_24h : null; s.at = p ? new Date(p.updated_at) : null; s.stale = p ? !!p.stale : true; });
+  feed.raw = m; feed.fetched = t; feed.state = stale ? 'cached' : 'live';
+  renderPrices(flash);
+}
+
+/* ---------- TradingView embeds ---------- */
+const tvDone = new WeakMap();
+function tv(el, type, cfg){
+  if(!el) return; const key = type + cfg.symbol; if(tvDone.get(el) === key) return; tvDone.set(el, key);
+  el.innerHTML = '';
+  const w = document.createElement('div'); w.className = 'tradingview-widget-container'; w.style.cssText = 'height:100%;width:100%';
+  const inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; inner.style.cssText = 'height:100%;width:100%';
+  const s = document.createElement('script'); s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${type}.js`; s.async = true; s.textContent = JSON.stringify(cfg);
+  w.append(inner, s); el.appendChild(w);
+}
+const tvMini = (el, symbol, range = '1M') => tv(el, 'mini-symbol-overview', { symbol, width:'100%', height:'100%', locale:'en', dateRange:range, colorTheme:'dark', isTransparent:true, autosize:true, largeChartUrl:'', chartOnly:true, noTimeScale:true, trendLineColor:'rgba(232,176,60,1)', underLineColor:'rgba(232,176,60,0.28)', underLineBottomColor:'rgba(232,176,60,0)' });
+const tvAdvanced = (el, symbol) => tv(el, 'advanced-chart', { autosize:true, symbol, interval:'D', timezone:'Etc/UTC', theme:'dark', style:'3', locale:'en', backgroundColor:'rgba(10,9,7,1)', gridColor:'rgba(255,255,255,0.04)', range:'12M', hide_volume:true, hide_side_toolbar:true, allow_symbol_change:false, save_image:false, calendar:false, support_host:'https://www.tradingview.com' });
+
+/* ---------- status pills ---------- */
+function renderStatus(){
+  const map = { loading:['CONNECTING','live--wait'], live:['LIVE','live--on'], cached:['CACHED','live--wait'], error:['OFFLINE','live--off'] };
+  const [txt, c] = map[feed.state];
+  $$('.js-feed-status').forEach(e => { e.textContent = txt; e.className = 'live js-feed-status ' + c; });
+}
+
+/* ---------- ticker tape ---------- */
+const tape = $('#tape');
+function updTape(){
+  if(!SYMS.some(has)){ tape.innerHTML = `<span class="tape__item"><b>${feed.state === 'error' ? 'LIVE PRICES UNAVAILABLE · RETRYING' : 'CONNECTING TO LIVE PRICE FEED…'}</b></span>`.repeat(6); return; }
+  const items = SYMS.filter(has).map(s => `<span class="tape__item"><b>${s.id === 'HH' ? 'HENRY HUB' : s.id}</b><span class="px">${fmt(s)}</span><span class="c ${cls(s.pc)}">${pctTxt(s)}</span></span>`).join('')
+    + (has(BY.BRENT) && has(BY.WTI) ? `<span class="tape__item"><b>BRENT–WTI</b><span class="px">${(BY.BRENT.px - BY.WTI.px).toFixed(2)}</span></span>` : '')
+    + `<span class="tape__item"><b>SOURCE</b><span class="px">OilPriceAPI · ${utcShort(BY.BRENT.at)}</span></span>`;
+  tape.innerHTML = items + items;
+}
+
+/* ---------- hero terminal ---------- */
+let heroSel = 'BRENT';
+const HERO_ROWS = ['BRENT','WTI','HH','DUBAI','WCS'];
+function renderHero(){
+  const s = BY[heroSel];
+  $('#htSym').textContent = s.name; $('#htUnit').textContent = s.unit;
+  $('#htPx').textContent = fmt(s);
+  const c = $('#htChg'); c.textContent = s.pc == null ? (has(s) ? `Updated ${utc(s.at)}` : feed.state === 'error' ? 'Live feed unavailable' : 'Loading live price…') : `${pctTxt(s)}  24h · ${utcShort(s.at)}`; c.className = 'term__chg ' + cls(s.pc);
+  $('#htRows').innerHTML = HERO_ROWS.map(id => { const r = BY[id]; return `<div class="term__row ${id===heroSel?'sel':''}" data-s="${id}"><span>${r.name}</span><span>${fmt(r)}</span><span class="${cls(r.pc)}">${pctTxt(r)}</span></div>`; }).join('');
+  const box = $('#htChart');
+  if(s.tv){ box.classList.remove('tvmini--none'); tvMini(box, s.tv); }
+  else { tvDone.delete(box); box.classList.add('tvmini--none'); box.innerHTML = `<span>${s.name} is a daily assessment<br>· no intraday chart ·</span>`; }
+}
+$('#htRows').addEventListener('click', e => { const r = e.target.closest('.term__row'); if(r){ heroSel = r.dataset.s; renderHero(); } });
+
+/* ---------- home snapshot ---------- */
+const SNAP = ['WTI','BRENT','HH'];
+(function buildSnap(){
+  const host = $('#snap'); const news = host.querySelector('.snap__news');
+  SNAP.forEach(id => { const s = BY[id]; const d = document.createElement('div'); d.className = 'snap__cell'; d.dataset.s = id;
+    d.innerHTML = `<div class="s">${s.name} · ${s.unit}</div><div class="p">—</div><div class="c">—</div><div class="tvmini tvmini--sm"></div><small>—</small>`;
+    host.insertBefore(d, news); });
+})();
+function renderSnap(){
+  $$('#snap .snap__cell').forEach(el => { const s = BY[el.dataset.s]; el.querySelector('.p').textContent = fmt(s); const c = el.querySelector('.c'); c.textContent = s.pc == null ? '—' : `${pctTxt(s)} 24h`; c.className = 'c ' + cls(s.pc);
+    el.querySelector('small').textContent = has(s) ? `Source: OilPriceAPI · ${s.ex} · ${utc(s.at)}` : (feed.state === 'error' ? 'Live feed unavailable' : 'Loading…');
+    tvMini(el.querySelector('.tvmini'), s.tv, '3M'); });
+}
+
+/* ---------- market monitor ---------- */
+let mSel = 'BRENT';
+const TABS = ['BRENT','WTI','HH'];
+$('#benchTabs').innerHTML = TABS.map(id => `<button data-s="${id}" class="${id===mSel?'on':''}">${id === 'HH' ? 'HENRY HUB' : id}</button>`).join('');
+$('#benchTabs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; mSel = b.dataset.s; syncSel(); });
+function syncSel(){
+  $$('#benchTabs button').forEach(x => x.classList.toggle('on', x.dataset.s === mSel));
+  $$('#board tr').forEach(x => x.classList.toggle('sel', x.dataset.s === mSel));
+  renderMHead(); if(current === 'updates' && BY[mSel].tv) tvAdvanced($('#tvMain'), BY[mSel].tv);
+}
+function renderMHead(){
+  const s = BY[mSel];
+  $('#mName').textContent = `${s.name} · ${s.ex} · ${s.unit}`;
+  $('#mPx').textContent = fmt(s);
+  const c = $('#mChg'); c.textContent = s.pc == null ? '—' : `${pctTxt(s)}  24h`; c.className = 'mkt__chg ' + cls(s.pc);
+  $('#mKpis').innerHTML = `<div>LAST UPDATE<b>${utc(s.at)}</b></div><div>24H CHANGE<b class="${cls(s.pc)}">${pctTxt(s)}</b></div><div>EXCHANGE<b>${s.ex}</b></div><div>FEED<b>${{loading:'Connecting',live:'Live · 15-min refresh',cached:'Cached (offline)',error:'Unavailable'}[feed.state]}</b></div>`;
+}
+function renderBoard(flash){
+  $('#board').innerHTML = SYMS.map(s => `<tr data-s="${s.id}" class="${s.id===mSel?'sel':''}${s.tv?'':' notv'}"><td class="sym">${s.id === 'HH' ? 'HENRY HUB' : s.id}<small>${s.unit}</small></td><td class="px">${fmt(s)}</td><td class="pc ${cls(s.pc)}">${pctTxt(s)}</td><td class="at">${utcShort(s.at)}${s.stale && has(s) ? '<small>stale</small>' : ''}</td></tr>`).join('');
+  if(flash) $$('#board tr').forEach(tr => { const f = flash[tr.dataset.s]; if(f) tr.classList.add(f > 0 ? 'flash-up' : 'flash-down'); });
+}
+$('#board').addEventListener('click', e => { const tr = e.target.closest('tr'); if(tr && BY[tr.dataset.s].tv){ mSel = tr.dataset.s; syncSel(); } });
+function renderSpreads(){
+  const B = BY.BRENT, W = BY.WTI, D = BY.DUBAI, C = BY.WCS, R = BY.RBOB, U = BY.ULSD, O = BY.OPEC;
+  const rows = [];
+  if(has(B) && has(W)) rows.push(['Brent – WTI', B.px - W.px]);
+  if(has(B) && has(D)) rows.push(['Brent – Dubai', B.px - D.px]);
+  if(has(W) && has(C)) rows.push(['WTI – WCS', W.px - C.px]);
+  if(has(W) && has(R) && has(U)) rows.push(['3-2-1 crack (NYMEX)', (2*R.px*42 + U.px*42 - 3*W.px)/3]);
+  if(has(B) && has(O)) rows.push(['Brent – OPEC basket', B.px - O.px]);
+  $('#spreads').innerHTML = rows.length ? rows.map(([k,v]) => `<div class="spread"><span>${k}</span><span>${v>=0?'+':'−'}${Math.abs(v).toFixed(2)} <small style="color:var(--dim)">$/bbl</small></span></div>`).join('') : '<div class="spread"><span>Waiting for live prices…</span></div>';
+}
+function renderOther(){
+  $('#others').innerHTML = OTHER.map(([code, name]) => { const p = feed.raw[code]; return `<div class="spread"><span>${name}</span><span>${p ? (+p.price).toFixed(2) : '—'} <small style="color:var(--dim)">${p ? utcShort(new Date(p.updated_at)) + (p.stale ? ' · stale' : '') : ''}</small></span></div>`; }).join('');
+}
+function renderPrices(flash){
+  renderStatus(); updTape(); renderHero(); renderSnap();
+  renderBoard(flash); renderSpreads(); renderOther(); renderMHead();
+  const a = $('#asOf'); if(a) a.textContent = feed.fetched ? `${new Date(feed.fetched).toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })} (your time)` : '—';
+}
+function clocks(){ const t = timeStr(); const ht = $('#htTime'); if(ht) ht.textContent = t + ' local'; const mc = $('#mktClock'); if(mc) mc.textContent = `${dateStr(new Date())} · ${t}`; }
+
+/* =========================================================
+   WORLD MAP (dotted)
+   ========================================================= */
+const LAND = [
+  [[-168,65],[-140,70],[-100,72],[-80,73],[-62,60],[-55,50],[-66,44],[-75,35],[-81,25],[-90,30],[-97,26],[-97,20],[-87,15],[-80,8],[-85,10],[-105,20],[-112,30],[-118,34],[-124,40],[-125,49],[-135,58],[-150,60],[-165,60]],
+  [[-50,60],[-40,62],[-20,70],[-20,80],[-60,82],[-70,77],[-55,70]],
+  [[-80,8],[-60,10],[-50,0],[-35,-5],[-38,-15],[-48,-25],[-58,-35],[-65,-42],[-68,-55],[-75,-50],[-72,-35],[-70,-18],[-80,-5],[-78,2]],
+  [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,58],[5,62],[15,69],[28,71],[40,67],[45,55],[40,45],[28,41],[22,36],[15,40],[10,44],[3,42]],
+  [[-6,50],[2,51],[0,54],[-3,58],[-6,57],[-5,54]],
+  [[-17,15],[-17,21],[-10,30],[-5,36],[10,37],[20,32],[32,31],[35,28],[43,12],[51,12],[40,-2],[40,-15],[35,-25],[20,-35],[17,-30],[12,-15],[13,-5],[9,4],[-8,5],[-15,10]],
+  [[35,30],[48,30],[56,26],[60,22],[52,16],[44,12],[38,20]],
+  [[28,41],[40,45],[45,55],[40,67],[60,70],[80,73],[110,76],[140,72],[180,68],[170,60],[160,58],[140,52],[135,43],[128,38],[122,30],[118,22],[108,20],[106,10],[100,13],[98,8],[92,20],[88,22],[80,10],[77,8],[72,20],[66,25],[60,25],[57,27],[48,30],[44,38],[36,36]],
+  [[95,5],[105,-6],[115,-8],[125,-8],[140,-5],[130,0],[118,5],[108,2]],
+  [[130,32],[135,34],[141,38],[142,45],[139,40]],
+  [[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-18],[153,-25],[151,-34],[145,-39],[138,-35],[130,-32],[115,-34]],
+  [[172,-35],[178,-38],[170,-46],[167,-45]],
+  [[44,-13],[50,-15],[49,-25],[44,-24]],
+];
+const PX = lon => (lon+170)/360*1000, PY = lat => (80-lat)/138*420;
+function inPoly(p, poly){ let c = false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi] = poly[i], [xj,yj] = poly[j]; if(((yi>p[1]) !== (yj>p[1])) && (p[0] < (xj-xi)*(p[1]-yi)/(yj-yi)+xi)) c = !c; } return c; }
+const DOTS = (() => { const out = []; for(let lat=78; lat>-58; lat-=2.6){ for(let lon=-168; lon<190; lon+=2.6){ if(LAND.some(pl => inPoly([lon,lat], pl))) out.push([PX(lon), PY(lat)]); } } return out; })();
+const HQ = { n:'Toronto', c:[-79.4,43.7] };
+const OFFICES = [{n:'Calgary',c:[-114,51]},{n:'Palm Beach',c:[-80,26.7]},{n:'New York',c:[-74,40.7]},{n:'London',c:[-0.1,51.5]},{n:'Zagreb',c:[16,45.8]}];
+const MARKETS = [{n:'Brazil',c:[-50,-12]},{n:'Russia',c:[90,60]},{n:'China',c:[105,34]},{n:'India',c:[78,22]},{n:'Middle East',c:[55.3,25.2],l:1},{n:'USA',c:[-98,38]}];
+function buildMap(svg){
+  const P = c => [PX(c[0]), PY(c[1])];
+  const [hx,hy] = P(HQ.c);
+  const arc = (c, d) => { const [x,y] = P(c); const mx = (hx+x)/2, my = (hy+y)/2 - Math.hypot(x-hx,y-hy)*.32; return `<path class="arc" style="animation-delay:${d}s" d="M${hx},${hy} Q${mx},${my} ${x},${y}"/>`; };
+  let h = `<g fill="#d8c9a6">${DOTS.map(([x,y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5"/>`).join('')}</g>`;
+  h += [...OFFICES, ...MARKETS].map((o,i) => arc(o.c, -i*.3)).join('');
+  h += MARKETS.map(m => { const [x,y] = P(m.c); return `<g><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${GOLD}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="1.6" fill="${GOLD}"/><text x="${m.l ? x-9 : x+9}" y="${y+4}" text-anchor="${m.l?'end':'start'}" fill="#5b5446" font-size="11" font-family="Inter, sans-serif">${m.n}</text></g>`; }).join('');
+  h += OFFICES.map(o => { const [x,y] = P(o.c); const left = o.n === 'Calgary' || o.n === 'Palm Beach'; return `<g><circle cx="${x}" cy="${y}" r="3.6" fill="${GOLD}" opacity=".85"/><text x="${left ? x-8 : x+8}" y="${o.n==='New York' ? y+14 : y-6}" text-anchor="${left?'end':'start'}" fill="#1d1a14" font-size="11" font-weight="500" font-family="Inter, sans-serif">${o.n}</text></g>`; }).join('');
+  h += `<g><circle class="pin-ring" cx="${hx}" cy="${hy}" r="6" stroke-width="1.5"/><circle class="pin-ring" style="animation-delay:1.3s" cx="${hx}" cy="${hy}" r="6" stroke-width="1.5"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="#e8a30c" stroke="#ffffff" stroke-width="1.5"/><text x="${hx-10}" y="${hy-10}" text-anchor="end" fill="#a0730a" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Toronto HQ</text></g>`;
+  svg.innerHTML = h;
+}
+$$('.worldmap').forEach(buildMap);
+
+/* ---------- ops preview (locked) ---------- */
+(function opsMap(){
+  const r = rng(404); let h = `<rect width="600" height="380" fill="#100e0a"/>`;
+  for(let i=0;i<14;i++) h += `<path d="M0 ${i*30+r()*10} Q300 ${i*30+r()*40-20} 600 ${i*30+r()*10}" stroke="#2a2418" fill="none"/>`;
+  for(let gx=0; gx<12; gx++) for(let gy=0; gy<8; gy++){ if(r() < .42){ const o = .15 + r()*.5; h += `<rect x="${40+gx*44}" y="${30+gy*40}" width="42" height="38" fill="${GOLD}" fill-opacity="${o.toFixed(2)}" stroke="${GOLD}" stroke-opacity=".5"/>`; } }
+  for(let i=0;i<70;i++) h += `<circle cx="${50+r()*510}" cy="${40+r()*300}" r="2.2" fill="#fcc20c"/>`;
+  h += `<path d="M20 340 L200 200 L380 240 L580 60" stroke="#efe9dc" stroke-opacity=".35" stroke-width="2" fill="none" stroke-dasharray="6 6"/>`;
+  $('#opsMap').innerHTML = h;
+})();
+
+/* =========================================================
+   POSTS (sample content)
+   ========================================================= */
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate()-n); return dateStr(d).toUpperCase(); };
+$$('.js-date-recent').forEach(e => e.textContent = daysAgo(6));
+const POSTS = [
+  { t:'company', tag:'COMPANY NEWS', d:6,  h:'Elvins Oil LLC sets out its strategy to acquire and develop producing US oil and gas assets', p:'The plan builds on more than 35 years of physical trading to grow a portfolio of US upstream assets weighted toward producing wells.' },
+  { t:'market',  tag:'MARKET INSIGHTS', d:3, h:'Weekly crude wrap: what the Brent–WTI spread means for transatlantic flows', p:'Our trading desk looks at the benchmark spread, US export arbitrage and Gulf Coast inventories.' },
+  { t:'project', tag:'PROJECT UPDATES', d:9, h:'BASA transaction: due diligence under way', p:'Technical and commercial due diligence is progressing. We will share transaction details with qualified parties under NDA.' },
+  { t:'market',  tag:'MARKET INSIGHTS', d:12, h:'Henry Hub into winter: storage, weather and LNG feedgas', p:'How storage levels and LNG export demand are shaping the US gas price outlook for the season ahead.' },
+  { t:'company', tag:'COMPANY NEWS', d:18, h:'Elvins expands its leadership team for the next phase of growth', p:'Ryan Elvins joins as VP Operations and Husein Ramadan as VP Finance, alongside founder Harry L. Elvins and co-owner Aya Kilman.' },
+  { t:'market',  tag:'MARKET INSIGHTS', d:24, h:'Jet fuel: aviation demand and refining margins into Q1', p:'Seasonal travel, refinery maintenance and middle-distillate stocks, from the perspective of an airline supplier.' },
+];
+function postArt(i, t){
+  const r = rng(100+i); let pts = [], v = 50; for(let k=0;k<=30;k++){ v += gauss(r)*6; v = Math.max(15, Math.min(85, v)); pts.push(`${k*10},${100-v}`); }
+  if(t === 'market') return `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><defs><linearGradient id="pa${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GOLD}" stop-opacity=".35"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></linearGradient></defs><rect width="300" height="100" fill="#14120d"/>${[20,40,60,80].map(y=>`<line x1="0" x2="300" y1="${y}" y2="${y}" stroke="#221e15"/>`).join('')}<polyline points="0,100 ${pts.join(' ')} 300,100" fill="url(#pa${i})"/><polyline points="${pts.join(' ')}" fill="none" stroke="${GOLD}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+  if(t === 'project') return `<svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice"><rect width="300" height="100" fill="#14120d"/>${Array.from({length:40},(_,k)=>`<rect x="${(k%10)*30+2}" y="${Math.floor(k/10)*25+2}" width="26" height="21" fill="${GOLD}" fill-opacity="${(r()*.4).toFixed(2)}"/>`).join('')}<g transform="translate(110,18) scale(.42)" fill="none" stroke="#fcc20c" stroke-width="4"><path d="M120 120 L150 52 L180 120M100 120 H220"/><g class="pump-beam"><path d="M70 50 H235" stroke-width="8"/><path d="M60 36 Q50 50 60 70 L74 62 L74 40Z" fill="#fcc20c"/></g></g></svg>`;
+  return `<svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="pc${i}" cx=".8" cy="0" r="1"><stop offset="0" stop-color="${GOLD}" stop-opacity=".45"/><stop offset="1" stop-color="#14120d" stop-opacity="0"/></radialGradient></defs><rect width="300" height="100" fill="#14120d"/><rect width="300" height="100" fill="url(#pc${i})"/><text x="150" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#FFA500">Elvins Oil LLC</text><use href="#orn" x="94" y="60" width="112" height="9" style="color:#e8b03c"/></svg>`;
+}
+$('#postGrid').innerHTML = POSTS.map((p,i) => `<article class="post rv" data-t="${p.t}"><div class="post__art">${postArt(i,p.t)}</div><div class="post__body"><div class="post__meta"><span class="tag">${p.tag}</span><span>${daysAgo(p.d)}</span></div><h4>${p.h}</h4><p>${p.p}</p><a class="more" href="#posts">Read more →</a></div></article>`).join('');
+$('#postFilter').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; $$('#postFilter .chip').forEach(c => c.classList.toggle('on', c === b)); const f = b.dataset.f; $$('#postGrid .post').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.t !== f)); });
+$('#postGrid').addEventListener('click', e => { if(e.target.closest('.more')) e.preventDefault(); });
+
+/* =========================================================
+   HERO FLOW FIELD
+   ========================================================= */
+const flow = (() => {
+  const c = $('#flow'); let ctx, w, h, parts = [], raf = 0, t = 0, running = false;
+  function size(){ const f = fit(c); if(!f) return false; ctx = f.x; w = f.w; h = f.h; ctx.fillStyle = '#f7f3ea'; ctx.fillRect(0,0,w,h); parts = Array.from({length: Math.min(220, Math.floor(w*h/7000))}, () => spawn()); return true; }
+  function spawn(){ return { x: Math.random()*w, y: Math.random()*h, life: 60 + Math.random()*180, s: .6 + Math.random()*1.1 }; }
+  function step(){
+    t += .0025;
+    ctx.fillStyle = 'rgba(247,243,234,.07)'; ctx.fillRect(0,0,w,h);
+    ctx.lineWidth = 1;
+    for(const p of parts){
+      const a = Math.sin(p.x*.0032 + t*2) * 1.3 + Math.cos(p.y*.0045 - t) * 1.1 + Math.sin((p.x+p.y)*.0012 + t*3)*.6;
+      const nx = p.x + Math.cos(a)*p.s*1.4 + .35, ny = p.y + Math.sin(a)*p.s;
+      const alpha = Math.min(1, p.life/60) * .5;
+      ctx.strokeStyle = `rgba(${200 - (p.y/h)*30|0},${140 + (p.y/h)*20|0},30,${alpha})`;
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(nx,ny); ctx.stroke();
+      p.x = nx; p.y = ny; p.life--;
+      if(p.life <= 0 || p.x > w+5 || p.y < -5 || p.y > h+5) Object.assign(p, spawn(), Math.random() < .6 ? { x: -2 } : {});
+    }
+    raf = requestAnimationFrame(step);
+  }
+  return {
+    start(){ if(running || REDUCED) return; if(!size()) return; running = true; step(); },
+    stop(){ running = false; cancelAnimationFrame(raf); },
+    resize(){ if(running){ this.stop(); this.start(); } }
+  };
+})();
+
+/* =========================================================
+   REVEAL + COUNTERS
+   ========================================================= */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return; const el = e.target; el.classList.add('in'); io.unobserve(el);
+  $$('[data-count]', el).forEach(countUp);
+}), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+function countUp(el){
+  if(el.dataset.done) return; el.dataset.done = 1;
+  const end = +el.dataset.count, nofmt = el.hasAttribute('data-nofmt'); const from = nofmt ? end - 60 : 0; const dur = 1600; const t0 = performance.now();
+  const f = now => { const k = Math.min(1, (now-t0)/dur); const e = 1 - Math.pow(1-k, 4); const v = Math.round(from + (end-from)*e); el.textContent = nofmt ? v : v.toLocaleString(); if(k < 1) requestAnimationFrame(f); };
+  REDUCED ? (el.textContent = end) : requestAnimationFrame(f);
+}
+function observe(root){ $$('.rv', root).forEach(el => { if(!el.classList.contains('in')) io.observe(el); }); }
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+let current = '';
+const ROUTES = ['home','about','trading','services','acquisition','leadership','investors','ventures','trade','updates'];
+const TITLES = { home:'Energy Trading & US Upstream Acquisitions', about:'About', trading:'Trading & Marketing', acquisition:'Acquisition Strategy', leadership:'Leadership', investors:'Investors', trade:'Trade Enquiries', updates:'Market & Company Updates', services:'Oilfield Services & Contract Operations', ventures:'Acquisitions & Joint Ventures' };
+function route(){
+  const h = location.hash;
+  if(h && !h.startsWith('#/')) return; // in-page anchors
+  let r = (h.replace('#/','') || 'home').split('?')[0];
+  if(!ROUTES.includes(r)) r = 'home';
+  if(r === current) return;
+  current = r;
+  $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === r));
+  $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.r === r));
+  $$('#nav .dd').forEach(d => d.querySelector('.dd__btn').classList.toggle('active', !!d.querySelector('a.active')));
+  if(document.activeElement && document.activeElement.closest && document.activeElement.closest('#nav')) document.activeElement.blur();
+  document.body.classList.remove('menu-open');
+  document.title = `${TITLES[r]} — Elvins Oil LLC`;
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  const page = $(`.page[data-page="${r}"]`);
+  requestAnimationFrame(() => {
+    observe(page);
+    if(r === 'home'){ flow.start(); renderHero(); renderSnap(); } else flow.stop();
+    if(r === 'updates'){ renderBoard(); renderSpreads(); renderOther(); renderMHead(); if(BY[mSel].tv) tvAdvanced($('#tvMain'), BY[mSel].tv); }
+  });
+}
+window.addEventListener('hashchange', route);
+
+/* in-page smooth scroll */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.js-scroll, a.js-request-deck'); if(!a) return;
+  e.preventDefault(); const t = $(a.getAttribute('href')); if(a.classList.contains('js-request-deck')){ const c = $('#deckChk'); if(c) c.checked = true; }
+  if(t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 130, behavior: 'smooth' });
+});
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+const SPEC = {
+  crude: ['e.g. API 38–42°, S ≤ 0.5%', 'bbl'], gas: ['e.g. GCV 1,000–1,100 Btu/scf, pipeline spec', 'MMBtu'], lng: ['e.g. HHV, cargo size 3.4 TBtu', 'MMBtu'], jet: ['e.g. DEF STAN 91-091 / ASTM D1655', 'US gal'], other: ['Grade & standard', 'MT']
+};
+const ps = $('#prodSel');
+ps.addEventListener('change', () => { const v = ps.value.toLowerCase(); const k = v.startsWith('crude') ? 'crude' : v.startsWith('natural') ? 'gas' : v === 'lng' ? 'lng' : v.startsWith('jet') ? 'jet' : 'other'; $('#specIn').placeholder = SPEC[k][0]; $('#unitSel').value = SPEC[k][1]; });
+
+function validate(form){
+  let ok = true, first = null;
+  $$('.field', form).forEach(f => f.classList.remove('err'));
+  $$('[required]', form).forEach(el => {
+    const bad = el.type === 'checkbox' ? !el.checked : el.type === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) : !el.value.trim();
+    if(bad){ ok = false; const f = el.closest('.field'); if(f) f.classList.add('err'); if(el.type === 'checkbox') el.closest('.consent').style.color = 'var(--down)'; first = first || el; }
+    else if(el.type === 'checkbox') el.closest('.consent').style.color = '';
+  });
+  $$('[data-required]', form).forEach(g => { if(!$('input:checked', g)){ ok = false; g.closest('.field').classList.add('err'); g.style.outline = '1px solid var(--down)'; g.style.outlineOffset = '6px'; g.style.borderRadius = '12px'; first = first || g; } else g.style.outline = ''; });
+  if(first){ first.scrollIntoView({ behavior:'smooth', block:'center' }); if(first.focus) setTimeout(() => first.focus({ preventScroll:true }), 400); }
+  return ok;
+}
+$$('form.form').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault(); if(!validate(form)) return;
+    const fd = new FormData(form); const data = {}; for(const k of new Set(fd.keys())){ const v = fd.getAll(k); data[k] = v.length > 1 ? v : v[0]; }
+    const ref = `EOL-${form.dataset.ref || (form.id === 'invForm' ? 'IR' : 'TD')}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    // Demo: in production POST to a form backend that delivers to form.dataset.route
+    console.info(`[demo] ${form.dataset.kind} enquiry → ${form.dataset.route}`, { ref, ...data });
+    $('.ref', form).textContent = `Routed to ${form.dataset.route} · Ref ${ref}`;
+    form.classList.add('sent'); form.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+  form.addEventListener('input', e => { const f = e.target.closest('.field'); if(f) f.classList.remove('err'); const g = e.target.closest('[data-required]'); if(g) g.style.outline = ''; });
+  $('.js-reset', form).addEventListener('click', () => { form.reset(); form.classList.remove('sent'); });
+});
+$$('.js-alerts').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const i = $('input', f); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim())){ i.closest('.field').classList.add('err'); i.focus(); return; } f.innerHTML = `<span class="pill" style="padding:12px 18px;font-size:12px">✓ SUBSCRIBED · ${i.value.replace(/[<>&"]/g,'')}</span>`; }));
+
+/* =========================================================
+   CHROME: header, menu, glow, card spotlight
+   ========================================================= */
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 10);
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+$('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+const glow = $('#glow');
+addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive:true });
+document.addEventListener('pointermove', e => { const c = e.target.closest('.card'); if(!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive:true });
+$('#yr').textContent = new Date().getFullYear();
+
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(current === 'home') flow.resize(); }, 150); });
+document.addEventListener('visibilitychange', () => { if(document.hidden) flow.stop(); else if(current === 'home') flow.start(); });
+
+/* boot */
+renderPrices(); route(); clocks(); loadPrices(false);
+setInterval(clocks, 1000);
+setInterval(() => loadPrices(true), TTL);
+window.EOL_refreshPrices = () => loadPrices(true); // manual refresh hook (console)
+})();
+
+</script>
+</body>
+</html>
