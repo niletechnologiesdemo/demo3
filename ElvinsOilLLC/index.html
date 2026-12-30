@@ -392,6 +392,7 @@ main{padding-top:112px}
 
 /* ---------- Team ---------- */
 .team{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.team .person:first-child{grid-column:1/-1}
 @media (max-width:860px){.team{grid-template-columns:1fr}}
 .person{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(160deg,var(--panel),var(--bg-2));transition:border-color .4s,transform .5s var(--ease);position:relative;overflow:hidden}
 .person:hover{border-color:var(--line);transform:translateY(-4px)}
@@ -1240,17 +1241,6 @@ body,.hdr,.tape,.card,.term,.mkt,.ftr,.band{transition:background-color .5s,back
           </div>
         </article>
         <article class="person rv rv-d1">
-          <div class="avatar"><span>AK</span></div>
-          <div>
-            <span class="role">Co-Owner · CEO</span>
-            <h3>Ms Aya Kilman</h3>
-            <p>Aya is co-owner and CEO. She leads corporate strategy and the company's expansion into US upstream assets, alongside the founder.</p>
-            <div class="contact">
-              <a href="mailto:a.kilman@elvinsoilllc.com"><svg><use href="#i-mail"/></svg>a.kilman@elvinsoilllc.com</a>
-            </div>
-          </div>
-        </article>
-        <article class="person rv">
           <div class="avatar"><span>RE</span></div>
           <div>
             <span class="role">Vice President of Operations</span>
@@ -1262,7 +1252,7 @@ body,.hdr,.tape,.card,.term,.mkt,.ftr,.band{transition:background-color .5s,back
             </div>
           </div>
         </article>
-        <article class="person rv rv-d1">
+        <article class="person rv rv-d2">
           <div class="avatar"><span>HR</span></div>
           <div>
             <span class="role">Vice President of Finance</span>
@@ -1347,11 +1337,10 @@ body,.hdr,.tape,.card,.term,.mkt,.ftr,.band{transition:background-color .5s,back
   <section class="sec sec--alt">
     <div class="wrap">
       <div class="sec-head rv"><div><span class="eyebrow">Leadership</span><h2 class="h2">Who you'll be <em>working with</em></h2></div><a href="#/leadership" class="btn btn--ghost">Full profiles <svg><use href="#i-arrow"/></svg></a></div>
-      <div class="grid g4">
+      <div class="grid g3">
         <a href="#/leadership" class="card rv"><span class="num">FOUNDER · CEO &amp; PRESIDENT</span><h3>Harry L. Elvins</h3><p>Founded the company in 1989. Formerly of Gulf Oil Canada.</p></a>
-        <a href="#/leadership" class="card rv rv-d1"><span class="num">CO-OWNER · CEO</span><h3>Aya Kilman</h3><p>Leads strategy and the US upstream expansion.</p></a>
-        <a href="#/leadership" class="card rv rv-d2"><span class="num">VP OPERATIONS</span><h3>Ryan Elvins</h3><p>Leads operations, trade execution and the field development programme.</p></a>
-        <a href="#/leadership" class="card rv rv-d3"><span class="num">VP FINANCE</span><h3>Husein Ramadan</h3><p>Leads finance, capital structuring and investor relations.</p></a>
+        <a href="#/leadership" class="card rv rv-d1"><span class="num">VP OPERATIONS</span><h3>Ryan Elvins</h3><p>Leads operations, trade execution and the field development programme.</p></a>
+        <a href="#/leadership" class="card rv rv-d2"><span class="num">VP FINANCE</span><h3>Husein Ramadan</h3><p>Leads finance, capital structuring and investor relations.</p></a>
       </div>
     </div>
   </section>
@@ -1747,7 +1736,6 @@ body,.hdr,.tape,.card,.term,.mkt,.ftr,.band{transition:background-color .5s,back
         </div>
         <div class="aside-box rv rv-d2">
           <h4>Who you'll speak with</h4>
-          <div class="row"><span>Co-Owner · CEO</span><span>Aya Kilman</span></div>
           <div class="row"><span>Founder · CEO &amp; President</span><a href="tel:+14169492115">Harry L. Elvins</a></div>
           <div class="row"><span>VP Finance</span><a href="tel:+447753446477">Husein Ramadan</a></div>
           <div class="row"><span>Email</span><span style="text-align:right"><a href="mailto:h.elvins@elvinsoilllc.com">h.elvins@elvinsoilllc.com</a><br><a href="mailto:h.ramadan@elvinsoilllc.com">h.ramadan@elvinsoilllc.com</a></span></div>
@@ -2116,7 +2104,7 @@ const POSTS = [
   { t:'market',  tag:'MARKET INSIGHTS', d:3, h:'Weekly crude wrap: what the Brent–WTI spread means for transatlantic flows', p:'Our trading desk looks at the benchmark spread, US export arbitrage and Gulf Coast inventories.' },
   { t:'project', tag:'PROJECT UPDATES', d:9, h:'Oilfield services: now taking contract operations enquiries', p:'Elvins Oil LLC is open to enquiries from operators and asset owners for fracturing, re-drilling, workovers and field redevelopment.' },
   { t:'market',  tag:'MARKET INSIGHTS', d:12, h:'Henry Hub into winter: storage, weather and LNG feedgas', p:'How storage levels and LNG export demand are shaping the US gas price outlook for the season ahead.' },
-  { t:'company', tag:'COMPANY NEWS', d:18, h:'Elvins expands its leadership team for the next phase of growth', p:'Ryan Elvins joins as VP Operations and Husein Ramadan as VP Finance, alongside founder Harry L. Elvins and co-owner Aya Kilman.' },
+  { t:'company', tag:'COMPANY NEWS', d:18, h:'Elvins expands its leadership team for the next phase of growth', p:'Ryan Elvins joins as VP Operations and Husein Ramadan as VP Finance, alongside founder Harry L. Elvins.' },
   { t:'market',  tag:'MARKET INSIGHTS', d:24, h:'Jet fuel: aviation demand and refining margins into Q1', p:'Seasonal travel, refinery maintenance and middle-distillate stocks, from the perspective of an airline supplier.' },
 ];
 function postArt(i, t){
