@@ -1,35 +1,44 @@
 /* Sample content. In the real app all of this is managed from the admin panel.
    Prices, license terms, dates and member posts are placeholders for the client to confirm. */
+
+/* home page: the public, watermarked modeling photos. [id, description, width, height] */
+const HOME = [
+  ['lilac-gown', 'Woman in a full lilac gown leaning on a white panelled wall', 3131, 4696],
+  ['desert-noon', 'Woman in dark glasses and a black jacket against an orange wall', 6010, 4252],
+  ['emerald', 'Woman with long dark hair in an emerald top', 4000, 6000],
+  ['garden-steps', 'Woman in a flowing black gown on steps below pink flowers', 3276, 4096],
+  ['old-master', 'Woman in a dark green blazer with braided hair', 4000, 6000],
+  ['spotlight', 'Woman in a black suit seated on a stool in a circle of light', 2060, 2575],
+  ['rose-satin', 'Woman in a rose satin gown on old stone steps', 4000, 6016],
+  ['camel-coat', 'Woman in an off-shoulder camel coat', 3648, 5472],
+  ['red-coat', 'Woman with long blonde hair in a red coat at sunset', 8023, 5349],
+  ['red-velvet', 'Woman in a deep red gown before a dark doorway', 4576, 5720]
+].map(([id, alt, w, h]) => ({ id, alt, w, h, shape: w > h ? 'Landscape' : 'Portrait' }));
+
+/* shop: feet photography only. [id, title, collection, description, personal price in USD, width, height, crop position] */
 const PHOTOS = [
-  // id, title, collection, alt, personal-license price (USD), full-size width, full-size height
-  ['lilac-gown', 'Lilac gown', 'Evening', 'Woman in a full lilac gown leaning on a white panelled wall', 38, 3131, 4696],
-  ['desert-noon', 'Desert noon', 'Studio', 'Woman in dark glasses and a black jacket against an orange wall', 32, 6010, 4252],
-  ['spotlight', 'Spotlight', 'Black and white', 'Woman in a black suit seated on a stool in a circle of light', 38, 2060, 2575],
-  ['emerald', 'Emerald', 'Studio', 'Woman with long dark hair in an emerald top', 28, 4000, 6000],
-  ['garden-steps', 'Garden steps', 'Evening', 'Woman in a flowing black gown on steps below pink flowers', 38, 3276, 4096],
-  ['white-suit', 'White suit', 'Black and white', 'Profile of a woman in a white satin suit', 32, 3666, 4527],
-  ['sea-air', 'Sea air', 'On location', 'Woman in a pale jacket by a calm sea at dusk', 28, 5000, 3402],
-  ['rose-satin', 'Rose satin', 'Evening', 'Woman in a rose satin gown on old stone steps', 38, 4000, 6016],
-  ['old-master', 'Old master', 'Studio', 'Woman in a dark green blazer with braided hair', 32, 4000, 6000],
-  ['red-velvet', 'Red velvet', 'Evening', 'Woman in a deep red gown before a dark doorway', 38, 4576, 5720],
-  ['city-gold', 'City gold', 'On location', 'Woman in profile between tall buildings in low sun', 24, 3819, 2551],
-  ['long-shadow', 'Long shadow', 'Black and white', 'Woman in a black dress beside a bust and a long shadow', 32, 2592, 3888],
-  ['tall-grass', 'Tall grass', 'On location', 'Woman in a taupe blazer in front of tall dry grass', 28, 5853, 7316],
-  ['camel-coat', 'Camel coat', 'Studio', 'Woman in an off-shoulder camel coat', 32, 3648, 5472],
-  ['veil', 'Behind the veil', 'Black and white', 'Woman with strands of dark hair across her face', 28, 4000, 6000],
-  ['red-coat', 'Red coat', 'On location', 'Woman with long blonde hair in a red coat at sunset', 28, 8023, 5349],
-  ['tweed', 'Tweed', 'Studio', 'Woman in a tweed dress with a jacket over her shoulder', 28, 4666, 5831],
-  ['moonlight', 'Moonlight', 'Evening', 'Woman in a pale blue gown against a dark background', 32, 2000, 2500],
-  ['black-tie', 'Black tie', 'Black and white', 'Woman in sunglasses, a black blazer and leather gloves', 32, 3883, 6181],
-  ['concrete', 'Concrete', 'On location', 'Woman in a black coat beside a concrete wall', 24, 2800, 1867],
-  ['window-light', 'Window light', 'Studio', 'Woman in black with window light across the wall behind her', 28, 2500, 3778],
-  ['sequins', 'Sequins', 'Evening', 'Woman in a long sequinned gown between two trees', 32, 3168, 4752],
-  ['noir-suit', 'Noir suit', 'Studio', 'Woman seated in a black trouser suit holding a small bag', 28, 2000, 2500],
-  ['stillness', 'Stillness', 'Black and white', 'Profile of a seated woman in a dark dress', 24, 2592, 3888],
-  ['soft-knit', 'Soft knit', 'Studio', 'Close portrait of a woman in a grey roll-neck sweater', 24, 5304, 7952],
-  ['curls', 'Curls', 'Studio', 'Woman with curly hair looking back over her shoulder', 24, 3648, 5472]
-].map(([id, title, set, alt, price, w, h]) => ({ id, title, set, alt, price, w, h, shape: w > h ? 'Landscape' : 'Portrait' }));
-const SETS = ['Studio', 'Evening', 'Black and white', 'On location'];
+  ["ankle-strap", "Ankle strap", "Heels and sandals", "Seated woman fastening black ankle-strap heels", 38, 4000, 5000, "50% 80%"],
+  ["sea-line", "Sea line", "Outdoors", "Crossed legs raised against the sea and sky", 32, 3285, 4927, "50% 30%"],
+  ["velvet-chair", "Velvet chair", "Barefoot", "Bare feet over the arm of a teal velvet chair", 38, 6000, 4002, "78% 50%"],
+  ["high-kick", "High kick", "Black and white", "Legs in black stockings and heels raised against a pale wall", 38, 6336, 9504, "50% 60%"],
+  ["rose-polish", "Rose polish", "Barefoot", "Close view of bare feet with rose polish", 28, 3076, 4636, "50% 35%"],
+  ["clear-water", "Clear water", "Outdoors", "Bare feet floating in clear blue water", 32, 4752, 3168, "42% 50%"],
+  ["lace-hem", "Lace hem", "Heels and sandals", "Black pointed heel below a sheer floral hem", 38, 3176, 4234, "50% 90%"],
+  ["satin-bow", "Satin bow", "Black and white", "Satin heels with a bow at the ankle", 32, 3648, 5472, "50% 80%"],
+  ["brick-line", "Brick line", "Barefoot", "Bare feet with dark polish resting against a brick wall", 28, 6560, 4373, "62% 50%"],
+  ["suede-wedge", "Suede wedge", "Heels and sandals", "Tan suede sandals with dark polish", 24, 3076, 4636, "50% 40%"],
+  ["anklets", "Anklets", "Outdoors", "Bare feet with silver anklets on patterned tiles", 32, 4000, 3000, "50% 60%"],
+  ["step-down", "Step down", "Black and white", "Strappy heels stepping down white stairs", 32, 2136, 3216, "50% 60%"],
+  ["stage-lights", "Stage lights", "Heels and sandals", "Glittering platform heels on a wooden stage", 32, 5996, 3373, "62% 50%"],
+  ["crossed", "Crossed", "Barefoot", "Crossed bare feet with pink polish", 24, 4636, 3076, "55% 50%"],
+  ["low-light", "Low light", "Heels and sandals", "Hands resting beside black open-toe heels", 38, 3513, 4392, "40% 85%"],
+  ["shoreline", "Shoreline", "Outdoors", "Bare feet on a rock above the waves", 28, 4032, 3024, "92% 50%"],
+  ["black-pumps", "Black pumps", "Heels and sandals", "Black pumps beside a chair", 28, 5184, 3456, "62% 50%"],
+  ["warm-tone", "Warm tone", "Barefoot", "Hands resting on bare feet in warm light", 28, 3000, 3000, "50% 80%"],
+  ["blush-heels", "Blush heels", "Heels and sandals", "Open-toe heels on a wooden step", 24, 3141, 4711, "50% 60%"],
+  ["window-seat", "Window seat", "Heels and sandals", "Black sandals raised in front of a bright window", 24, 4636, 3076, "62% 50%"]
+].map(([id, title, set, alt, price, w, h, pos]) => ({ id, title, set, alt, price, w, h, pos, shape: w > h ? 'Landscape' : w === h ? 'Square' : 'Portrait' }));
+const SETS = ['Barefoot', 'Heels and sandals', 'Black and white', 'Outdoors'];
 
 const COMMERCIAL_EXTRA = 40; // sample uplift for a commercial license
 
@@ -45,10 +54,10 @@ const POSTS = [
 
 // Names and prices are from the client's concept images. License wording is our proposal.
 const PLANS = [
-  { id: 'free', name: 'Free', price: '$0', line: 'Get to know my world.', cta: 'Join for free',
-    has: ['Public portfolio', 'Preview gallery', 'Watermarked previews, for viewing only'] },
-  { id: 'basic', name: 'Basic', price: '$8.99', line: 'Something a little more personal.', cta: 'Choose Basic', cls: 'mid',
-    has: ['Everything in Free', 'Selected member photo sets', 'License to use gallery photos on personal projects and social posts'] },
-  { id: 'premium', name: 'Premium', price: '$12.99', line: 'The full member experience.', cta: 'Choose Premium', cls: 'top-plan',
-    has: ['Everything in Basic', 'All member photos and videos', 'License extended to business and commercial use'] }
+  { id: 'free', name: 'Free', price: '$0', line: 'Have a look around.', cta: 'Join for free',
+    has: ['Public photos, with watermark', 'Occasional free updates'] },
+  { id: 'basic', name: 'Basic', price: '$8.99', line: 'See a little more.', cta: 'Choose Basic', cls: 'mid',
+    has: ['Photos without the watermark', 'Selected member photo sets', 'License for personal projects and social posts'] },
+  { id: 'premium', name: 'Premium', price: '$12.99', line: 'See everything.', cta: 'Choose Premium', cls: 'top-plan',
+    has: ['Everything in Basic', 'All member photos and videos', 'License for business and commercial use'] }
 ];
